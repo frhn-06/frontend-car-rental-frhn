@@ -1,0 +1,65 @@
+{
+  "HomePage": {
+    "title": "Rental Mobil",
+    "description": "Temukan mobil yang tepat untuk perjalanan Anda."
+  },
+
+
+  "RegisterPage": {
+    "title": "Buat Akun",
+    "description": "Daftar untuk mulai menggunakan layanan rental mobil kami.",
+    "name": {
+      "label": "Nama Lengkap",
+      "placeholder": "Masukkan nama lengkap"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Masukkan alamat email"
+    },
+    "phone": {
+      "label": "Telepon",
+      "placeholder": "Masukkan nomor telepon"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Masukkan password"
+    },
+    "confirmPassword": {
+      "label": "Konfirmasi Password",
+      "placeholder": "Masukkan ulang password"
+    },
+    "mainButton": "Buat Akun",
+    "alreadyAccount": "Sudah punya akun?",
+    "signIn": "Masuk",
+    "createWithGoogle": "Daftar dengan Google"
+  },
+
+
+
+
+
+
+  
+  "LoginPage": {
+    "title": "Selamat Datang Kembali",
+    "description": "Masuk ke akun Anda untuk melanjutkan.",
+    "signUpButton": "Daftar",
+    "identifier": {
+      "label": "Nama / Email",
+      "placeholder": "Masukkan nama / alamat email"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Masukkan password"
+    },
+    "forgotPassword": "Lupa password?",
+    "mainButton": "Masuk",
+    "noAccount": "Belum punya akun?",
+    "signUp": "Daftar sekarang",
+    "loginWithGoogle": "Masuk dengan Google",
+    "or": "atau",
+    "welcome": "Temukan perjalanan Anda berikutnya",
+    "welcomeDescription": "Jelajahi pilihan kendaraan dan nikmati pengalaman rental mobil yang mudah dan nyaman."
+  }
+
+}

@@ -1,0 +1,65 @@
+{
+  "HomePage": {
+    "title": "Car Rental",
+    "description": "Find the right car for your journey."
+  },
+
+
+
+
+  "RegisterPage": {
+    "title": "Create an Account",
+    "description": "Sign up to start using our car rental service.",
+    "name": {
+      "label": "Full Name",
+      "placeholder": "Enter your full name"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter your email address"
+    },
+    "phone": {
+      "label": "Phone",
+      "placeholder": "Enter your phone number"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password"
+    },
+    "confirmPassword": {
+      "label": "Confirm Password",
+      "placeholder": "Enter your password again"
+    },
+    "mainButton": "Create Account",
+    "alreadyAccount": "Already have an account?",
+    "signIn": "Sign In",
+    "createWithGoogle": "Sign up with Google"
+  },
+
+
+
+
+
+
+  "LoginPage": {
+    "title": "Welcome Back",
+    "description": "Sign in to your account to continue.",
+    "signUpButton": "Sign Up",
+    "identifier": {
+      "label": "Name / Email",
+      "placeholder": "Enter your name / email address"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password"
+    },
+    "forgotPassword": "Forgot password?",
+    "mainButton": "Sign In",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up now",
+    "loginWithGoogle": "Continue with Google",
+    "or": "or",
+    "welcome": "Discover Your Next Journey",
+    "welcomeDescription": "Explore our vehicle selection and enjoy a simple, comfortable car rental experience."
+  }
+}
