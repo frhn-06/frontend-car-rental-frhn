@@ -4,7 +4,7 @@ import { getSession, signOut } from 'next-auth/react'
 
 const API: AxiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-  timeout: 5000,
+  timeout: 30000,
 });
 
 API.interceptors.request.use(async (request: InternalAxiosRequestConfig) => {

@@ -61,5 +61,238 @@
     "or": "or",
     "welcome": "Discover Your Next Journey",
     "welcomeDescription": "Explore our vehicle selection and enjoy a simple, comfortable car rental experience."
+  },
+
+
+
+
+
+
+  "Admin": {
+    "UnitPage": {
+      "title": "Unit Management",
+      "description": "Manage all rental vehicle units.",
+
+      "List": {
+        "Filter": {
+          "placeholder": "Search by name, brand, or license plate...",
+          "button": "Search"
+        },
+        "actions": {
+          "edit": "Edit",
+          "dialogDelete": {
+            "trigger": "Delete",
+            "title": "Delete Unit?",
+            "description": "Are you sure you want to delete this unit? This action cannot be undone.",
+            "cancel": "Cancel",
+            "delete": "Yes, Delete"
+          }
+        }
+      },
+
+      "Create": {
+        "button": "Add Unit",
+        "title": "Add New Unit",
+        "description": "Enter the information of the vehicle you want to add.",
+        "cancel": "Cancel",
+        "save": "Save",
+
+        "field": {
+          "name": {
+            "label": "Unit Name",
+            "placeholder": "Enter unit name"
+          },
+          "model": {
+            "label": "Model",
+            "placeholder": "Enter vehicle model"
+          },
+          "brand": {
+            "label": "Brand",
+            "placeholder": "Enter vehicle brand"
+          },
+          "dailyRate": {
+            "label": "Daily Rate",
+            "placeholder": "Enter daily rental price"
+          },
+          "year": {
+            "label": "Year",
+            "placeholder": "Enter vehicle year"
+          },
+          "color": {
+            "label": "Color",
+            "placeholder": "Enter vehicle color"
+          },
+          "seatCapacity": {
+            "label": "Seat Capacity",
+            "placeholder": "Enter passenger capacity"
+          },
+          "plat": {
+            "label": "License Plate",
+            "placeholder": "Enter license plate"
+          },
+          "transmission": {
+            "label": "Transmission",
+            "placeholder": "Select transmission"
+          },
+          "category": {
+            "label": "Category",
+            "placeholder": "Select vehicle category"
+          },
+          "image": {
+            "label": "Main Image",
+            "action": "Browse files",
+            "change": "Change"
+          },
+          "images": {
+            "label": "Additional Images",
+            "action": "Browse files",
+            "change": "Change"
+          }
+        }
+      }
+    }
+  },
+
+
+
+
+
+
+  "DetailUnitPage": {
+    "title": "Unit Details",
+    "description": "View and manage vehicle information, images, and settings.",
+    "breadcrumbs": {
+      "units": "Units",
+      "unit": "Unit Details"
+    },
+    "InfoCard": {
+      "title": "Unit Information",
+      "description": "Manage vehicle information and specifications.",
+      "save": "Save Changes",
+      "fields": {
+        "name": {
+          "label": "Unit Name",
+          "placeholder": "Enter unit name"
+        },
+        "model": {
+          "label": "Model",
+          "placeholder": "Enter vehicle model"
+        },
+        "brand": {
+          "label": "Brand",
+          "placeholder": "Enter vehicle brand"
+        },
+        "dailyRate": {
+          "label": "Daily Rental Rate",
+          "placeholder": "Enter daily rental rate"
+        },
+        "year": {
+          "label": "Year",
+          "placeholder": "Enter vehicle year"
+        },
+        "color": {
+          "label": "Color",
+          "placeholder": "Enter vehicle color"
+        },
+        "seatCapacity": {
+          "label": "Passenger Capacity",
+          "placeholder": "Enter passenger capacity"
+        },
+        "plat": {
+          "label": "License Plate",
+          "placeholder": "Enter license plate"
+        },
+        "transmission": {
+          "label": "Transmission",
+          "placeholder": "Select transmission"
+        },
+        "category": {
+          "label": "Category",
+          "placeholder": "Select vehicle category"
+        }
+      }
+    },
+    "ImageCard": {
+      "Image": {
+        "dialogEdit": {
+          "trigger": "Change Main Image",
+          "title": "Change Main Image",
+          "cancel": "Cancel",
+          "save": "Save",
+          "noImage": "No main image available."
+        }
+      },
+      "Images": {
+        "dialogAdd": {
+          "trigger": "Add Images",
+          "title": "Add Additional Images",
+          "cancel": "Cancel",
+          "save": "Save",
+          "noImages": "No additional images available."
+        },
+        "dialogDeleteOne": {
+          "title": "Delete Image",
+          "description": "Are you sure you want to delete this image? This action cannot be undone.",
+          "cancel": "Cancel",
+          "delete": "Yes, Delete"
+        }
+      }
+    },
+    "SettingCard": {
+      "title": "Unit Settings",
+      "StatusUnit": {
+        "title": "Vehicle Status",
+        "description": "Manage vehicle availability and condition."
+      },
+      "DiscountUnit": {
+        "title": "Unit Discount",
+        "description": "Set the discount percentage for this vehicle.",
+        "change": "Change Discount",
+        "dialogUpdate": {
+          "trigger": "Apply Discount",
+          "title": "Confirm Discount",
+          "descriptions": [
+            "Are you sure you want to set a {discount}% discount for this unit?",
+            "The daily rental rate will change to {price}."
+          ],
+          "cancel": "Cancel",
+          "save": "Yes, Apply"
+        },
+        "dialogClear": {
+          "trigger": "Remove Discount",
+          "title": "Confirm Discount Removal",
+          "descriptions": [
+            "Are you sure you want to remove the {discount}% discount from this unit?",
+            "The daily rental rate will return to {price}."
+          ],
+          "cancel": "Cancel",
+          "clear": "Yes, Remove"
+        }
+      }
+    }
+  },
+
+
+
+
+
+
+
+  "UnavailableUnitPage": {
+    "title": "Unavailable Units",
+    "description": "Manage vehicles that are currently unavailable for rental.",
+    "Card": {
+      "title": "Unit List",
+      "dialogActivate": {
+        "trigger": "Activate",
+        "title": "Activate Unit?",
+        "description": "Are you sure you want to activate this unit? It will become available for rental again.",
+        "cancel": "Cancel",
+        "activate": "Yes, Activate"
+      }
+    }
   }
+
+
+
 }

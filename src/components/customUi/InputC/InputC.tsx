@@ -1,28 +1,33 @@
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ILogin, IRegister } from "@/types/auth";
+import { IUnit } from "@/types/unit";
 import { cls } from "@/utils/cls";
 import { ControllerRenderProps } from "react-hook-form";
 
 type Props = Omit<
-  ControllerRenderProps<IRegister | ILogin>,
+  ControllerRenderProps<IRegister | ILogin | IUnit>,
   "value"
 > & {
-  label: string;
+  label?: string;
+  disabledLabel?: boolean;
   id: string;
-  placeholder: string;
+  placeholder?: string;
   typeInput?: "text" | "number" | "email" | "tel"
   required?: boolean;
   
   isInvalid?: boolean;
   errorMessage?: string;
 
-  value: string | undefined;
+  className?: string;
+
+  value: string | number | undefined;
 }
 
 const InputC = (props: Props) => {
   const {
     label,
+    disabledLabel = false,
     id,
     placeholder,
     typeInput = "text",
@@ -30,6 +35,8 @@ const InputC = (props: Props) => {
 
     isInvalid = false,
     errorMessage,
+
+    className,
 
     name,
     value,
@@ -40,22 +47,24 @@ const InputC = (props: Props) => {
 
   return (
     <div className="grid gap-2">
-      <div className="flex gap-1">
-        <Label htmlFor={id}>
-          {label}
-        </Label>
-        {required && (
-          <span className="text-red-500">
-            *
-          </span>
-        )}
-      </div>
+      {!disabledLabel && label && (
+        <div className="flex gap-1">
+          <Label htmlFor={id}>
+            {label}
+          </Label>
+          {required && (
+            <span className="text-red-500">
+              *
+            </span>
+          )}
+        </div>
+      )}
       <div className="flex flex-col gap-1">
         <Input
           id={id}
           type={typeInput}
           placeholder={placeholder}
-          className={cls(isInvalid && "ring-1 ring-red-500 focus-visible:ring-1 focus-visible:ring-red-500")}
+          className={cls(isInvalid && "ring-1 ring-red-500 focus-visible:ring-1 focus-visible:ring-red-500", className)}
 
           name={name}
           value={value ?? ""}

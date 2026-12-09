@@ -134,7 +134,11 @@ const Register = () => {
 
 
             <CardFooter className="flex-col gap-2">
-              <Button type="submit" className="w-full cursor-pointer">
+              <Button 
+                type="submit" 
+                className="w-full cursor-pointer"
+                disabled={isPending} 
+              >
                 {isPending ? <Spinner /> : t("mainButton")}
               </Button>
 

@@ -1,6 +1,7 @@
 const endpoint = {
     USER: "/user",
-    AUTH: "/auth"
+    AUTH: "/auth",
+    UNIT: "/unit",
 }
 
 export default endpoint;

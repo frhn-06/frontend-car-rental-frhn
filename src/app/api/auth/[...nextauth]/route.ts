@@ -134,6 +134,7 @@ export const authOptions: NextAuthOptions = {
                     name: authUser.name,
                     email: authUser.email,
                     accessToken: authUser.accessToken,
+                    role: authUser.role
                 };
             }
 

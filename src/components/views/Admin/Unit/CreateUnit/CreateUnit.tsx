@@ -1,0 +1,236 @@
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { FieldGroup } from "@/components/ui/field"
+import useCreateUnit from "./useCreateUnit"
+import { Controller } from "react-hook-form"
+import InputC from "@/components/customUi/InputC"
+import InputSelectC from "@/components/customUi/InputSelectC/InputSelectC"
+import InputImageC from "@/components/customUi/InputImageC"
+import InputImagesC from "@/components/customUi/InputImagesC"
+import { Spinner } from "@/components/ui/spinner"
+import { useTranslations } from "next-intl"
+import { useState } from "react"
+
+type Props = {
+  refetch: () => void;
+}
+
+const CreateUnit = (props: Props) => {
+  const { 
+    refetch,
+  } = props;
+
+  const [open, setOpen] = useState(false);
+
+  const handleSuccessCreate = () => {
+    setOpen(false);
+    refetch();
+  }
+
+  const {
+    control,
+    handleSubmit,
+    errors,
+    reset,
+
+    itemsSelectTransmission,
+    itemsSelectCategory,
+
+    isPending,
+
+    onCreate
+  } = useCreateUnit(handleSuccessCreate)
+
+  
+  const t = useTranslations("Admin.UnitPage.Create")
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button variant="outline">{t("button")}</Button>} />
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>
+            {t("title")}
+          </DialogTitle>
+          <DialogDescription>
+            {t("description")}
+          </DialogDescription>
+        </DialogHeader>
+
+        <form onSubmit={handleSubmit(onCreate)}>
+          <FieldGroup className="py-4">
+              {errors.root && (
+                <p className="text-sm text-red-500">
+                  {errors.root.message}
+                </p>
+              )}
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex-1 flex flex-col gap-4">
+                <Controller name="name" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.name.label")} 
+                    id={"name"} 
+                    placeholder={t("field.name.placeholder")}
+                    required
+                    isInvalid={errors?.name !== undefined}
+                    errorMessage={errors?.name?.message}
+                  />
+                )}/>
+                <Controller name="model" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.model.label")} 
+                    id={"model"} 
+                    placeholder={t("field.model.placeholder")}
+                    required
+                    isInvalid={errors?.model !== undefined}
+                    errorMessage={errors?.model?.message}
+                  />
+                )}/>
+                <Controller name="brand" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.brand.label")} 
+                    id={"brand"} 
+                    placeholder={t("field.brand.placeholder")}
+                    required
+                    isInvalid={errors?.brand !== undefined}
+                    errorMessage={errors?.brand?.message}
+                  />
+                )}/>
+                <Controller name="plat" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.plat.label")} 
+                    id={"plat"} 
+                    placeholder={t("field.plat.placeholder")}
+                    required
+                    isInvalid={errors?.plat !== undefined}
+                    errorMessage={errors?.plat?.message}
+                  />
+                )}/>
+                <Controller name="color" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.color.label")} 
+                    id={"color"} 
+                    placeholder={t("field.color.placeholder")}
+                    required
+                    isInvalid={errors?.color !== undefined}
+                    errorMessage={errors?.color?.message}
+                  />
+                )}/>
+                <Controller name="year" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    typeInput="number"
+                    label={t("field.year.label")} 
+                    id={"year"} 
+                    placeholder={t("field.year.placeholder")}
+                    required
+                    isInvalid={errors?.year !== undefined}
+                    errorMessage={errors?.year?.message}
+                  />
+                )}/>
+              </div>
+              <div className="flex-1 flex flex-col gap-4">
+                <Controller name="seatCapacity" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.seatCapacity.label")}
+                    id={"seatCapacity"} 
+                    typeInput="number"
+                    placeholder={t("field.seatCapacity.placeholder")}
+                    required
+                    isInvalid={errors?.seatCapacity !== undefined}
+                    errorMessage={errors?.seatCapacity?.message}
+                  />
+                )}/>
+                <Controller name="dailyRate" control={control} render={({field}) => (
+                  <InputC 
+                    {...field}
+                    label={t("field.dailyRate.label")}
+                    id={"dailyRate"} 
+                    typeInput="number"
+                    placeholder={t("field.dailyRate.placeholder")}
+                    required
+                    isInvalid={errors?.dailyRate !== undefined}
+                    errorMessage={errors?.dailyRate?.message}
+                  />
+                )}/>
+                <Controller name="transmission" control={control} render={({field}) => (
+                  <InputSelectC 
+                    {...field}
+                    items={itemsSelectTransmission}
+                    label={t("field.transmission.label")}
+                    id="transmission"
+                    labelSelect="Transmission"
+                    placeholder={t("field.transmission.placeholder")}
+                    required
+                    isInvalid={errors?.transmission !== undefined}
+                    errorMessage={errors?.transmission?.message}
+                  />
+                )} />
+                <Controller name="category" control={control} render={({field}) => (
+                  <InputSelectC 
+                    {...field}
+                    items={itemsSelectCategory}
+                    label={t("field.category.label")}
+                    id="category"
+                    labelSelect="Category"
+                    placeholder={t("field.category.placeholder")}
+                    required
+                    isInvalid={errors?.category !== undefined}
+                    errorMessage={errors?.category?.message}
+                  />
+                )} />
+                <Controller name="image" control={control} render={({field}) => (
+                  <InputImageC
+                    {...field}
+                    label={t("field.image.label")}
+                    id="image"
+                    action={{
+                      set: t("field.image.action"),
+                      change: t("field.image.change")
+                    }}
+                    required
+                    isInvalid={errors?.image !== undefined}
+                    errorMessage={errors?.image?.message}
+                  />
+                )} />
+                <Controller name="images" control={control} render={({field}) => (
+                  <InputImagesC
+                    {...field}
+                    label={t("field.images.label")}
+                    id="images"
+                    action={{
+                      set: t("field.images.action"),
+                      change: t("field.images.change")
+                    }}
+                    isInvalid={errors?.images !== undefined}
+                    errorMessage={errors?.images?.message}
+                  />
+                )} />
+              </div>
+            </div>
+          </FieldGroup>
+          <DialogFooter>
+            <DialogClose 
+              render={
+                <Button variant="outline" onClick={() => reset()}>
+                  {t("cancel")}
+                </Button>
+              } 
+            />
+            <Button type="submit">
+              {isPending ? <Spinner /> : t("save")}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default CreateUnit;

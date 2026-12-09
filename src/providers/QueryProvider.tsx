@@ -12,7 +12,15 @@ export default function QueryProvider(props: Props ) {
   } = props;
 
   const [queryClient] = useState(
-    () => new QueryClient()
+    () => new QueryClient({
+      defaultOptions: {
+        queries: {
+          refetchOnWindowFocus: false,
+          refetchOnReconnect: false,
+          refetchOnMount: false,
+        },
+      },
+    })
   );
 
   return (
