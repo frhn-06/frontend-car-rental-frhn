@@ -41,7 +41,7 @@ const MainImage = (props: Props) => {
     onUpdateMainImage
   } = useMainImage(String(data?.id), () => setOpen(false))
 
-  const t = useTranslations("DetailUnitPage.ImageCard.Image.dialogEdit")
+  const t = useTranslations("Admin.DetailUnitPage.ImageCard.Image.dialogEdit")
 
   useEffect(() => {
     if(isSuccessMainImage) {

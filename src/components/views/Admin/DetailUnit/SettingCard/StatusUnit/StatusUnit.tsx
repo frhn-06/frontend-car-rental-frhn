@@ -40,7 +40,7 @@ const StatusUnit = (props: Props) => {
   const [valueDialog, setValuedialog] = useState<string | null>(null)
 
 
-  const t = useTranslations("DetailUnitPage.SettingCard.StatusUnit");
+  const t = useTranslations("Admin.DetailUnitPage.SettingCard.StatusUnit");
 
 
   useEffect(() => {

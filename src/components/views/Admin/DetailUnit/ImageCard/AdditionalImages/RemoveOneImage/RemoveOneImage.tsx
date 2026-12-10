@@ -45,7 +45,7 @@ const RemoveOneImage = (props: Props) => {
   } = useRemoveOneImage(String(id), publicId, () => setOpen(false))
 
 
-  const t = useTranslations("DetailUnitPage.ImageCard.Images.dialogDeleteOne")
+  const t = useTranslations("Admin.DetailUnitPage.ImageCard.Images.dialogDeleteOne")
 
   useEffect(() => {
     if(isSuccessRemoveImage) {

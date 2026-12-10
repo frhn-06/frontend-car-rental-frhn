@@ -1,4 +1,4 @@
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "./AppSidebar";
 import { IUserAuth } from "@/types/user";
 import sidebarItems from "./sidebarItems";
@@ -29,6 +29,7 @@ const DashboardShell = (props : Props) => {
 			<SidebarProvider>
 				<AppSidebar
 					sidebarItem={sidebarItem}
+					locale={locale}
 				/>
 				
 				<main className="flex-1 min-w-0">

@@ -67,7 +67,7 @@ const InfoCard = (props: Props) => {
   }, [isSuccess])
 
 
-  const t = useTranslations("DetailUnitPage.InfoCard");
+  const t = useTranslations("Admin.DetailUnitPage.InfoCard");
 
 
   const RenderLoading = () => (

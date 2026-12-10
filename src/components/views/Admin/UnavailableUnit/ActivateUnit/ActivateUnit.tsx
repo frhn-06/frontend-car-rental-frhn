@@ -41,7 +41,7 @@ const ActivateUnit = (props: Props) => {
   } = useActivate(String(unit?.id), () => setOpen(false))
 
 
-  const t = useTranslations("UnavailableUnitPage.Card.dialogActivate")
+  const t = useTranslations("Admin.UnavailableUnitPage.Card.dialogActivate")
 
   useEffect(() => {
     if(isSuccessActivateUnit) {

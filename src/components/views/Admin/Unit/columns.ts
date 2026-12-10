@@ -1,15 +1,18 @@
-export const columns = (locale: "id" | "en") => [
+import type { IColumn } from "@/components/customUi/TableC/TableC";
+import type { IUnit } from "@/types/unit";
+
+export const columns = (locale: "id" | "en"): IColumn<IUnit>[] => [
     {
         id: "name",
         text: locale === "id" ? "Nama" : "Name",
     },
     {
         id: "model",
-        text: locale === "id" ? "Model" : "Model",
+        text: "Model",
     },
     {
         id: "brand",
-        text: locale === "id" ? "Marek" : "Brand",
+        text: locale === "id" ? "Merek" : "Brand",
     },
     {
         id: "dailyRate",
@@ -23,6 +26,6 @@ export const columns = (locale: "id" | "en") => [
         id: "actions",
         text: locale === "id" ? "Aksi" : "Actions",
     },
-]
+];
 
-export type IColumnsUnitAdmin = ReturnType<typeof columns>[number]
+export type IColumnsUnitAdmin = IColumn<IUnit>;

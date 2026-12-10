@@ -75,7 +75,7 @@
       "description": "Kelola seluruh unit kendaraan rental.",
 
       "List": {
-        "Filter": {
+        "search": {
           "placeholder": "Cari unit berdasarkan nama, merek, atau plat...",
           "button": "Cari"
         },
@@ -92,13 +92,13 @@
       },
 
       "Create": {
-        "button": "Tambah Unit",
+        "trigger": "Tambah Unit",
         "title": "Tambah Unit Baru",
         "description": "Masukkan informasi kendaraan yang ingin ditambahkan.",
         "cancel": "Batal",
         "save": "Simpan",
 
-        "field": {
+        "fields": {
           "name": {
             "label": "Nama Unit",
             "placeholder": "Masukkan nama unit"
@@ -151,127 +151,147 @@
           }
         }
       }
-    }
-  },
-
-
-
-
- 
-
-  "DetailUnitPage": {
-    "title": "Detail Unit",
-    "description": "Lihat dan kelola informasi, foto, serta pengaturan kendaraan.",
-    "breadcrumbs": {
-      "units": "Daftar Unit",
-      "unit": "Detail Unit"
     },
-    "InfoCard": {
-      "title": "Informasi Unit",
-      "description": "Kelola informasi dan spesifikasi kendaraan.",
-      "save": "Simpan Perubahan",
-      "fields": {
-        "name": {
-          "label": "Nama Unit",
-          "placeholder": "Masukkan nama unit"
-        },
-        "model": {
-          "label": "Model",
-          "placeholder": "Masukkan model kendaraan"
-        },
-        "brand": {
-          "label": "Merek",
-          "placeholder": "Masukkan merek kendaraan"
-        },
-        "dailyRate": {
-          "label": "Harga Sewa per Hari",
-          "placeholder": "Masukkan harga sewa per hari"
-        },
-        "year": {
-          "label": "Tahun",
-          "placeholder": "Masukkan tahun kendaraan"
-        },
-        "color": {
-          "label": "Warna",
-          "placeholder": "Masukkan warna kendaraan"
-        },
-        "seatCapacity": {
-          "label": "Kapasitas Penumpang",
-          "placeholder": "Masukkan kapasitas penumpang"
-        },
-        "plat": {
-          "label": "Nomor Plat",
-          "placeholder": "Masukkan nomor plat"
-        },
-        "transmission": {
-          "label": "Transmisi",
-          "placeholder": "Pilih transmisi"
-        },
-        "category": {
-          "label": "Kategori",
-          "placeholder": "Pilih kategori kendaraan"
-        }
-      }
-    },
-    "ImageCard": {
-      "Image": {
-        "dialogEdit": {
-          "trigger": "Ubah Foto Utama",
-          "title": "Ubah Foto Utama",
-          "cancel": "Batal",
-          "save": "Simpan",
-          "noImage": "Belum ada foto utama."
+
+
+
+
+    
+    "DetailUnitPage": {
+      "title": "Detail Unit",
+      "description": "Lihat dan kelola informasi, foto, serta pengaturan kendaraan.",
+      "breadcrumbs": {
+        "units": "Daftar Unit",
+        "unit": "Detail Unit"
+      },
+      "InfoCard": {
+        "title": "Informasi Unit",
+        "description": "Kelola informasi dan spesifikasi kendaraan.",
+        "save": "Simpan Perubahan",
+        "fields": {
+          "name": {
+            "label": "Nama Unit",
+            "placeholder": "Masukkan nama unit"
+          },
+          "model": {
+            "label": "Model",
+            "placeholder": "Masukkan model kendaraan"
+          },
+          "brand": {
+            "label": "Merek",
+            "placeholder": "Masukkan merek kendaraan"
+          },
+          "dailyRate": {
+            "label": "Harga Sewa per Hari",
+            "placeholder": "Masukkan harga sewa per hari"
+          },
+          "year": {
+            "label": "Tahun",
+            "placeholder": "Masukkan tahun kendaraan"
+          },
+          "color": {
+            "label": "Warna",
+            "placeholder": "Masukkan warna kendaraan"
+          },
+          "seatCapacity": {
+            "label": "Kapasitas Penumpang",
+            "placeholder": "Masukkan kapasitas penumpang"
+          },
+          "plat": {
+            "label": "Nomor Plat",
+            "placeholder": "Masukkan nomor plat"
+          },
+          "transmission": {
+            "label": "Transmisi",
+            "placeholder": "Pilih transmisi"
+          },
+          "category": {
+            "label": "Kategori",
+            "placeholder": "Pilih kategori kendaraan"
+          }
         }
       },
-      "Images": {
-        "dialogAdd": {
-          "trigger": "Tambah Foto",
-          "title": "Tambah Foto Tambahan",
-          "cancel": "Batal",
-          "save": "Simpan",
-          "noImages": "Belum ada foto tambahan."
+      "ImageCard": {
+        "Image": {
+          "dialogEdit": {
+            "trigger": "Ubah Foto Utama",
+            "title": "Ubah Foto Utama",
+            "cancel": "Batal",
+            "save": "Simpan",
+            "noImage": "Belum ada foto utama."
+          }
         },
-        "dialogDeleteOne": {
-          "title": "Hapus Foto",
-          "description": "Apakah Anda yakin ingin menghapus foto ini? Tindakan ini tidak dapat dibatalkan.",
-          "cancel": "Batal",
-          "delete": "Ya, Hapus"
+        "Images": {
+          "dialogAdd": {
+            "trigger": "Tambah Foto",
+            "title": "Tambah Foto Tambahan",
+            "cancel": "Batal",
+            "save": "Simpan",
+            "noImages": "Belum ada foto tambahan."
+          },
+          "dialogDeleteOne": {
+            "title": "Hapus Foto",
+            "description": "Apakah Anda yakin ingin menghapus foto ini? Tindakan ini tidak dapat dibatalkan.",
+            "cancel": "Batal",
+            "delete": "Ya, Hapus"
+          }
+        }
+      },
+      "SettingCard": {
+        "title": "Pengaturan Unit",
+        "StatusUnit": {
+          "title": "Status Kendaraan",
+          "description": "Atur ketersediaan dan kondisi kendaraan."
+        },
+        "DiscountUnit": {
+          "title": "Diskon Unit",
+          "description": "Atur persentase diskon untuk kendaraan ini.",
+          "change": "Ubah Diskon",
+          "dialogUpdate": {
+            "trigger": "Terapkan Diskon",
+            "title": "Konfirmasi Diskon",
+            "descriptions": [
+              "Apakah Anda yakin ingin menetapkan diskon sebesar {discount}% untuk unit ini?",
+              "Harga sewa per hari akan berubah menjadi {price}."
+            ],
+            "cancel": "Batal",
+            "save": "Ya, Terapkan"
+          },
+          "dialogClear": {
+            "trigger": "Hapus Diskon",
+            "title": "Konfirmasi Penghapusan Diskon",
+            "descriptions": [
+              "Apakah Anda yakin ingin menghapus diskon sebesar {discount}% dari unit ini?",
+              "Harga sewa per hari akan kembali menjadi {price}."
+            ],
+            "cancel": "Batal",
+            "clear": "Ya, Hapus"
+          }
         }
       }
     },
-    "SettingCard": {
-      "title": "Pengaturan Unit",
-      "StatusUnit": {
-        "title": "Status Kendaraan",
-        "description": "Atur ketersediaan dan kondisi kendaraan."
-      },
-      "DiscountUnit": {
-        "title": "Diskon Unit",
-        "description": "Atur persentase diskon untuk kendaraan ini.",
-        "change": "Ubah Diskon",
-        "dialogUpdate": {
-          "trigger": "Terapkan Diskon",
-          "title": "Konfirmasi Diskon",
-          "descriptions": [
-            "Apakah Anda yakin ingin menetapkan diskon sebesar {discount}% untuk unit ini?",
-            "Harga sewa per hari akan berubah menjadi {price}."
-          ],
+
+
+
+
+
+
+
+
+    "UnavailableUnitPage": {
+      "title": "Unit Tidak Tersedia",
+      "description": "Kelola unit kendaraan yang sedang tidak tersedia untuk disewakan.",
+      "Card": {
+        "title": "Daftar Unit",
+        "dialogActivate": {
+          "trigger": "Aktifkan",
+          "title": "Aktifkan Unit?",
+          "description": "Apakah kamu yakin ingin mengaktifkan unit ini? Unit akan tersedia kembali untuk disewakan.",
           "cancel": "Batal",
-          "save": "Ya, Terapkan"
-        },
-        "dialogClear": {
-          "trigger": "Hapus Diskon",
-          "title": "Konfirmasi Penghapusan Diskon",
-          "descriptions": [
-            "Apakah Anda yakin ingin menghapus diskon sebesar {discount}% dari unit ini?",
-            "Harga sewa per hari akan kembali menjadi {price}."
-          ],
-          "cancel": "Batal",
-          "clear": "Ya, Hapus"
+          "activate": "Ya, Aktifkan"
         }
       }
-    }
-  },
+    },
 
 
 
@@ -279,20 +299,121 @@
 
 
 
+    "ActiveStaffPage": {
+      "title": "Karyawan Aktif",
+      "description": "Kelola daftar karyawan yang memiliki akses aktif ke sistem.",
 
-  "UnavailableUnitPage": {
-    "title": "Unit Tidak Tersedia",
-    "description": "Kelola unit kendaraan yang sedang tidak tersedia untuk disewakan.",
-    "Card": {
-      "title": "Daftar Unit",
-      "dialogActivate": {
-        "trigger": "Aktifkan",
-        "title": "Aktifkan Unit?",
-        "description": "Apakah kamu yakin ingin mengaktifkan unit ini? Unit akan tersedia kembali untuk disewakan.",
+      "List": {
+        "search": {
+          "placeholder": "Cari nama atau email karyawan",
+          "button": "Cari"
+        },
+        "actions": {
+          "edit": "Edit",
+          "dialogDeactivate": {
+            "trigger": "Nonaktifkan",
+            "title": "Nonaktifkan Karyawan?",
+            "description": "Apakah kamu yakin ingin menonaktifkan karyawan ini? Karyawan tidak akan dapat mengakses sistem selama statusnya nonaktif.",
+            "cancel": "Batal",
+            "save": "Ya, Nonaktifkan"
+          }
+        }
+      },
+
+      "Create": {
+        "trigger": "Tambah Karyawan",
+        "title": "Tambah Karyawan Baru",
+        "description": "Tambahkan karyawan baru dan berikan akses ke sistem.",
         "cancel": "Batal",
-        "activate": "Ya, Aktifkan"
+        "save": "Simpan Karyawan",
+
+        "fields": {
+          "name": {
+            "label": "Nama Lengkap",
+            "placeholder": "Masukkan nama lengkap"
+          },
+          "email": {
+            "label": "Email",
+            "placeholder": "Masukkan alamat email"
+          },
+          "phone": {
+            "label": "Nomor Telepon",
+            "placeholder": "Masukkan nomor telepon"
+          },
+          "password": {
+            "label": "Kata Sandi",
+            "placeholder": "Masukkan kata sandi"
+          },
+          "confirmPassword": {
+            "label": "Konfirmasi Kata Sandi",
+            "placeholder": "Masukkan ulang kata sandi"
+          }
+        }
+      }
+    },
+
+
+
+
+    "DetailActiveStaffPage": {
+      "title": "Detail Karyawan",
+      "description": "Lihat dan kelola informasi karyawan.",
+      "breadcrumbs": {
+        "staffs": "Karyawan Aktif",
+        "staff": "Detail Karyawan"
+      },
+      "InfoCard": {
+        "title": "Informasi Karyawan",
+        "description": "Perbarui informasi pribadi karyawan.",
+        "save": "Simpan Perubahan",
+        "fields": {
+          "name": {
+            "label": "Nama Lengkap",
+            "placeholder": "Masukkan nama lengkap"
+          },
+          "email": {
+            "label": "Email",
+            "placeholder": "Masukkan alamat email"
+          },
+          "phone": {
+            "label": "Nomor Telepon",
+            "placeholder": "Masukkan nomor telepon"
+          }
+        }
+      }
+    },
+
+
+
+
+
+
+    "NonActiveStaffPage": {
+      "title": "Karyawan Nonaktif",
+      "description": "Kelola daftar karyawan yang sudah dinonaktifkan.",
+
+      "List": {
+        "search": {
+          "placeholder": "Cari nama atau email karyawan",
+          "button": "Cari"
+        },
+        "actions": {
+          "dialogActivate": {
+            "trigger": "Aktifkan",
+            "title": "Aktifkan Karyawan?",
+            "description": "Apakah kamu yakin ingin mengaktifkan kembali karyawan ini? Karyawan akan mendapatkan akses kembali ke sistem.",
+            "cancel": "Batal",
+            "save": "Ya, Aktifkan"
+          },
+          "dialogDelete": {
+            "trigger": "Hapus",
+            "title": "Hapus Karyawan?",
+            "description": "Apakah kamu yakin ingin menghapus karyawan ini? Tindakan ini tidak dapat dibatalkan.",
+            "cancel": "Batal",
+            "delete": "Ya, Hapus"
+          }
+        }
       }
     }
   }
-
 }

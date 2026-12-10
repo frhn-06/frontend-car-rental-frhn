@@ -22,7 +22,7 @@ const SettingCard = (props: Props) => {
   } = props
 
 
-  const t = useTranslations("DetailUnitPage.SettingCard");
+  const t = useTranslations("Admin.DetailUnitPage.SettingCard");
 
 
   const RenderLoading = () => (

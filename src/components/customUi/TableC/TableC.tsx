@@ -1,30 +1,57 @@
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious
+} from "@/components/ui/pagination";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue
+} from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { IColumnsUnitAdmin } from "@/components/views/Admin/Unit/columns";
-import { IUnit } from "@/types/unit";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "@/components/ui/table";
 import { cls } from "@/utils/cls";
 import { LimitItemsSelect, UnitDiscountSelect } from "@/utils/template";
 import { useMemo } from "react";
 
-type Props = {
+export type IColumn<T> = {
+  id: keyof T | "actions";
+  text: string;
+};
+
+type Props<T extends { id: string | number }> = {
   locale?: "id" | "en";
 
-  columns: IColumnsUnitAdmin[];
-  data?: IUnit[];
-  renderCell?: (data: IUnit, column: IColumnsUnitAdmin) => React.ReactNode;
-  
+  columns: IColumn<T>[];
+  data?: T[];
+  renderCell?: (data: T, column: IColumn<T>) => React.ReactNode;
+
   limit?: number;
   isSelectLimit?: boolean;
-  onSelectLimit: (value: number) => void
+  onSelectLimit: (value: number) => void;
 
   page?: number;
   isPagination?: boolean;
-  onSelectPagination: (value:number) => void
+  onSelectPagination: (value: number) => void;
 
   totalPage?: number;
   total?: number;
@@ -45,9 +72,10 @@ type Props = {
   isCreating?: boolean;
   create?: React.ReactNode;
 
-}
+  textNotFound?: string;
+};
 
-const TableC = (props: Props) => {
+function TableC<T extends { id: string | number }>(props: Props<T>) {
   const { 
     locale = "id",
 
@@ -79,7 +107,9 @@ const TableC = (props: Props) => {
     onSelectDiscount,
 
     isCreating = false,
-    create = null
+    create = null,
+
+    textNotFound = "Data is not found"
   } = props;
 
 
@@ -233,67 +263,89 @@ const TableC = (props: Props) => {
 
       {isSelectDiscount && RenderDiscountSelect}
 
+
+
       <div className={cls("relative rounded-xl overflow-hidden", {
         "h-36" : isLoading || isRefetching
       })}>
         
+        {/* saat loading dan refetch */}
         {(isLoading || isRefetching) && (
           <div className="absolute z-10 top-0 bottom-0 min-h-36 w-full flex items-center justify-center bg-black/40 backdrop-blur-xs">
             <Spinner className="text-primary w-8 h-8" />
           </div>
         )}
 
-        <Table className="bg-primary-foreground " >
-          <TableCaption>{RenderCaption()}</TableCaption>
+        {/* saat data kosong */}
+        {!(isLoading && isRefetching) && data && data?.length < 1 && (
+          <div className="flex items-center justify-center h-24">
+            <p className="italic text-muted-foreground">
+              {textNotFound}
+            </p>
+          </div>  
+        )}
 
-          <TableHeader className="bg-primary/10">
-            <TableRow>
-              {columns.map((column) => {
-                const actionColumn = column.id === "actions";
-                return (
-                  <TableHead 
-                    key={column.id}
-                    className={cls("text-primary", actionColumn && "text-right")}
-                  >
-                    {column.text}
-                  </TableHead>
-                )
-              })}
-            </TableRow>
-          </TableHeader>
+        {/* saat ada data */}
+        {data && data?.length > 0 && (
+          <Table className="bg-primary-foreground " >
+            <TableCaption>{RenderCaption()}</TableCaption>
 
-          <TableBody>
-            {data?.map((item) => (
-              <TableRow key={item.id}>
-                {columns.map((column) => (
-                  <TableCell 
-                    key={column.id} 
-                    className={cls({
-                      "font-medium" : column.id === "name",
-                      "text-right" : column.id === "actions"
-                    })}
-                  >
-                    {renderCell ? renderCell(item, column) : item[column.id as keyof IUnit]}
-                  </TableCell>                   
-                ))}
+            <TableHeader className="bg-primary/10">
+              <TableRow>
+                {columns.map((column) => {
+                  const actionColumn = column.id === "actions";
+                  return (
+                    <TableHead 
+                      key={String(column.id)}
+                      className={cls("text-primary", actionColumn && "text-right")}
+                    >
+                      {column.text}
+                    </TableHead>
+                  )
+                })}
               </TableRow>
-              
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
 
-        <div className="mt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          {isSelectLimit && limit && (
-            <div className="w-fit mx-auto">
-              {RenderLimitSelect}
-            </div>
-          )}
-          {isPagination && page && totalPage && (
-            <div className="w-fit mx-auto">
-              {RenderPagination}
-            </div>
-          )}
-        </div>
+            <TableBody>
+              {data?.map((item) => (
+                <TableRow key={item.id}>
+                  {columns.map((column) => (
+                    <TableCell
+                      key={String(column.id)}
+                      className={cls({
+                        "font-medium": column.id === "name",
+                        "text-right": column.id === "actions",
+                      })}
+                    >
+                      {renderCell
+                          ? renderCell(item, column)
+                          : column.id === "actions"
+                          ? null
+                          : String(item[column.id] ?? "")
+                      }
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+
+        {/* saat ada data */}
+        {data && data?.length > 0 && (
+          <div className="mt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            {isSelectLimit && limit && (
+              <div className="w-fit mx-auto">
+                {RenderLimitSelect}
+              </div>
+            )}
+            {isPagination && page && totalPage && (
+              <div className="w-fit mx-auto">
+                {RenderPagination}
+              </div>
+            )}
+          </div>
+        )}
         
       </div>
     </div>

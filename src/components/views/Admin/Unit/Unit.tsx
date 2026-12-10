@@ -57,49 +57,48 @@ const Unit = (props: Props) => {
   const t = useTranslations("Admin.UnitPage")
 
 
-  const RenderCell = useCallback((data: IUnit, column: IColumnsUnitAdmin) => {
-    const value = data[column.id as keyof IUnit];
-    
-    switch (column.id) {
-      case "dailyRate":
-        return (
-          <span>
-            Rp. {Number(value).toLocaleString("id-ID")}
-          </span>
-        );
-      case "image":
-        return (
-          <div className="w-18 relative">
-            <Image
-              src={value as string}
-              alt={data.name}
-              width={100}
-              height={100}
-              className="w-full object-cover"
-            />
-          </div>
-        );
+  const RenderCell = useCallback(
+    (data: IUnit, column: IColumnsUnitAdmin) => {
+      switch (column.id) {
+        case "dailyRate":
+          return (
+            <span>
+              Rp. {Number(data.dailyRate).toLocaleString("id-ID")}
+            </span>
+          );
 
-      case "actions":
-        return (
-          <div className="flex justify-end gap-2">
-            <Link 
-              href={`/admin/unit/${data.id}`}
-              className="bg-blue-500 text-white px-2 py-1 rounded-lg hover:bg-blue-600 active:scale-95 transition-transform duration-200"
-            >
-              {t("List.actions.edit")}
-            </Link>
-            
-            <DeleteUnit 
-              unit={data}
-              refetch={refetch}
-            />
-          </div>
-        );
-      default:
-        return value as React.ReactNode;
-    }
-  }, [data]);
+        case "image":
+          return (
+            <div className="w-18 relative">
+              <Image
+                src={data.image}
+                alt={data.name}
+                width={100}
+                height={100}
+                className="w-full object-cover"
+              />
+            </div>
+          );
+
+        case "actions":
+          return (
+            <div className="flex justify-end gap-2">
+              <Link
+                href={`/admin/unit/${data.id}`}
+                className="bg-blue-500 text-white px-2 py-1 rounded-lg hover:bg-blue-600 active:scale-95 transition-transform duration-200"
+              >
+                {t("List.actions.edit")}
+              </Link>
+
+              <DeleteUnit unit={data} refetch={refetch} />
+            </div>
+          );
+
+        default:
+          return String(data[column.id] ?? "-");
+      }
+    }, [t, refetch]
+  );
 
 
 
@@ -138,8 +137,8 @@ const Unit = (props: Props) => {
         isSearching
         onSearch={handleSearch}
         clearSearch={clearSearch}
-        placeholderSearch={t("List.Filter.placeholder")}
-        buttonSearch={t("List.Filter.button")}
+        placeholderSearch={t("List.search.placeholder")}
+        buttonSearch={t("List.search.button")}
 
         isSelectDiscount
         discount={discount}

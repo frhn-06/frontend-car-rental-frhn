@@ -37,7 +37,7 @@ const AddImages = (props: Props) => {
   } = useAddImages(String(id), () => setOpen(false))
 
 
-  const t = useTranslations("DetailUnitPage.ImageCard.Images.dialogAdd")
+  const t = useTranslations("Admin.DetailUnitPage.ImageCard.Images.dialogAdd")
 
 
 

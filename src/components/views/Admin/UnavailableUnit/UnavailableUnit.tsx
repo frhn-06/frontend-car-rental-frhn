@@ -36,7 +36,7 @@ const UnavailableUnit = (props: Props) => {
   }, [page, limit]);
 
   
-  const t = useTranslations("UnavailableUnitPage.Card");
+  const t = useTranslations("Admin.UnavailableUnitPage.Card");
 
 
   const RenderCaption = () => {

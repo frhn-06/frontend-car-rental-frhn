@@ -62,7 +62,7 @@ const DiscountUnit = (props: Props) => {
 
 
 
-  const t = useTranslations("DetailUnitPage.SettingCard.DiscountUnit");
+  const t = useTranslations("Admin.DetailUnitPage.SettingCard.DiscountUnit");
   
 
   useEffect(() => {

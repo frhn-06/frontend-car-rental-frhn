@@ -46,7 +46,9 @@ const CreateUnit = (props: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline">{t("button")}</Button>} />
+      <DialogTrigger render={<Button variant="outline">
+        {t("trigger")}
+      </Button>} />
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
@@ -69,9 +71,9 @@ const CreateUnit = (props: Props) => {
                 <Controller name="name" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.name.label")} 
+                    label={t("fields.name.label")} 
                     id={"name"} 
-                    placeholder={t("field.name.placeholder")}
+                    placeholder={t("fields.name.placeholder")}
                     required
                     isInvalid={errors?.name !== undefined}
                     errorMessage={errors?.name?.message}
@@ -80,9 +82,9 @@ const CreateUnit = (props: Props) => {
                 <Controller name="model" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.model.label")} 
+                    label={t("fields.model.label")} 
                     id={"model"} 
-                    placeholder={t("field.model.placeholder")}
+                    placeholder={t("fields.model.placeholder")}
                     required
                     isInvalid={errors?.model !== undefined}
                     errorMessage={errors?.model?.message}
@@ -91,9 +93,9 @@ const CreateUnit = (props: Props) => {
                 <Controller name="brand" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.brand.label")} 
+                    label={t("fields.brand.label")} 
                     id={"brand"} 
-                    placeholder={t("field.brand.placeholder")}
+                    placeholder={t("fields.brand.placeholder")}
                     required
                     isInvalid={errors?.brand !== undefined}
                     errorMessage={errors?.brand?.message}
@@ -102,9 +104,9 @@ const CreateUnit = (props: Props) => {
                 <Controller name="plat" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.plat.label")} 
+                    label={t("fields.plat.label")} 
                     id={"plat"} 
-                    placeholder={t("field.plat.placeholder")}
+                    placeholder={t("fields.plat.placeholder")}
                     required
                     isInvalid={errors?.plat !== undefined}
                     errorMessage={errors?.plat?.message}
@@ -113,9 +115,9 @@ const CreateUnit = (props: Props) => {
                 <Controller name="color" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.color.label")} 
+                    label={t("fields.color.label")} 
                     id={"color"} 
-                    placeholder={t("field.color.placeholder")}
+                    placeholder={t("fields.color.placeholder")}
                     required
                     isInvalid={errors?.color !== undefined}
                     errorMessage={errors?.color?.message}
@@ -125,9 +127,9 @@ const CreateUnit = (props: Props) => {
                   <InputC 
                     {...field}
                     typeInput="number"
-                    label={t("field.year.label")} 
+                    label={t("fields.year.label")} 
                     id={"year"} 
-                    placeholder={t("field.year.placeholder")}
+                    placeholder={t("fields.year.placeholder")}
                     required
                     isInvalid={errors?.year !== undefined}
                     errorMessage={errors?.year?.message}
@@ -138,10 +140,10 @@ const CreateUnit = (props: Props) => {
                 <Controller name="seatCapacity" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.seatCapacity.label")}
+                    label={t("fields.seatCapacity.label")}
                     id={"seatCapacity"} 
                     typeInput="number"
-                    placeholder={t("field.seatCapacity.placeholder")}
+                    placeholder={t("fields.seatCapacity.placeholder")}
                     required
                     isInvalid={errors?.seatCapacity !== undefined}
                     errorMessage={errors?.seatCapacity?.message}
@@ -150,10 +152,10 @@ const CreateUnit = (props: Props) => {
                 <Controller name="dailyRate" control={control} render={({field}) => (
                   <InputC 
                     {...field}
-                    label={t("field.dailyRate.label")}
+                    label={t("fields.dailyRate.label")}
                     id={"dailyRate"} 
                     typeInput="number"
-                    placeholder={t("field.dailyRate.placeholder")}
+                    placeholder={t("fields.dailyRate.placeholder")}
                     required
                     isInvalid={errors?.dailyRate !== undefined}
                     errorMessage={errors?.dailyRate?.message}
@@ -163,10 +165,10 @@ const CreateUnit = (props: Props) => {
                   <InputSelectC 
                     {...field}
                     items={itemsSelectTransmission}
-                    label={t("field.transmission.label")}
+                    label={t("fields.transmission.label")}
                     id="transmission"
                     labelSelect="Transmission"
-                    placeholder={t("field.transmission.placeholder")}
+                    placeholder={t("fields.transmission.placeholder")}
                     required
                     isInvalid={errors?.transmission !== undefined}
                     errorMessage={errors?.transmission?.message}
@@ -176,10 +178,10 @@ const CreateUnit = (props: Props) => {
                   <InputSelectC 
                     {...field}
                     items={itemsSelectCategory}
-                    label={t("field.category.label")}
+                    label={t("fields.category.label")}
                     id="category"
                     labelSelect="Category"
-                    placeholder={t("field.category.placeholder")}
+                    placeholder={t("fields.category.placeholder")}
                     required
                     isInvalid={errors?.category !== undefined}
                     errorMessage={errors?.category?.message}
@@ -188,7 +190,7 @@ const CreateUnit = (props: Props) => {
                 <Controller name="image" control={control} render={({field}) => (
                   <InputImageC
                     {...field}
-                    label={t("field.image.label")}
+                    label={t("fields.image.label")}
                     id="image"
                     action={{
                       set: t("field.image.action"),
@@ -202,7 +204,7 @@ const CreateUnit = (props: Props) => {
                 <Controller name="images" control={control} render={({field}) => (
                   <InputImagesC
                     {...field}
-                    label={t("field.images.label")}
+                    label={t("fields.images.label")}
                     id="images"
                     action={{
                       set: t("field.images.action"),

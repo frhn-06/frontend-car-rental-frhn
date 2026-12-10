@@ -31,7 +31,7 @@ const DetailUnit = (props: Props) => {
   } = useDetailUnit();
 
 
-  const t = useTranslations("DetailUnitPage");
+  const t = useTranslations("Admin.DetailUnitPage");
 
 
   const RenderBreadcrumb = () => (
@@ -79,10 +79,6 @@ const DetailUnit = (props: Props) => {
             isRefetching={isRefetching}
             isLoading={isLoading}
           />
-
-          {/* <div className="h-1000 bg-purple-400">
-
-          </div> */}
         </div>
 
         <div className="w-full max-w-lg">

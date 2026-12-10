@@ -21,7 +21,7 @@ const AdditionalImages = (props: Props) => {
     isLoading
   } = props;
 
-  const t = useTranslations("DetailUnitPage.ImageCard.Images.dialogAdd")
+  const t = useTranslations("Admin.DetailUnitPage.ImageCard.Images.dialogAdd")
 
   const RenderLoading = () => (
     <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
