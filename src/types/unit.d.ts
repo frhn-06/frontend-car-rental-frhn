@@ -9,12 +9,14 @@ export type IUnit = {
     plat: string;
     year: number;
     color: string;
+    slug: string;
 
     image: string;
     imagePublicId: string;
     images: string[];
     imagesPublicId: string[];
 
+    fuelType: string;
     category: string;
     transmission: string;
     status: string;

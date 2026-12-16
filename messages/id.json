@@ -1,7 +1,31 @@
 {
   "HomePage": {
-    "title": "Rental Mobil",
-    "description": "Temukan mobil yang tepat untuk perjalanan Anda."
+    "HeroSection": {
+      "slogan": "Temukan Mobil yang Tepat untuk Setiap Perjalanan",
+      "description": "Nikmati perjalanan yang lebih nyaman dan fleksibel dengan pilihan mobil terbaik untuk menemani setiap momenmu."
+    },
+    "PromotionSection": {
+      "SearchCard": {
+        "placeholder": "Cari mobil berdasarkan nama atau merek...",
+        "notfound": "Mobil yang kamu cari tidak ditemukan.",
+        "search": "Cari Mobil"
+      },
+      "Content": {
+        "title": "Jadikan Setiap Perjalanan Lebih Berkesan",
+        "description": "Dari perjalanan keluarga hingga kebutuhan sehari-hari, temukan mobil yang sesuai untuk setiap tujuanmu.",
+        "linkToExplore": "Jelajahi Mobil"
+      }
+    },
+    "DiscountUnitSection": {
+      "title": "Pilihan Spesial untuk Perjalananmu",
+      "linkMore": "Lihat Semua Penawaran",
+      "perday": "/ hari"
+    },
+    "FAQSection": {
+      "title": "Semua yang Perlu Kamu Ketahui",
+      "description": "Temukan jawaban atas pertanyaan umum seputar layanan rental mobil kami.",
+      "linkToContact": "Hubungi Kami"
+    }
   },
 
 
@@ -139,6 +163,10 @@
             "label": "Kategori",
             "placeholder": "Pilih kategori kendaraan"
           },
+          "fuelType": {
+            "label": "Jenis Bahan Bakar",
+            "placeholder": "Pilih jenis bahan bakar"
+          },
           "image": {
             "label": "Foto Utama",
             "action": "Cari di komputer",
@@ -208,6 +236,10 @@
           "category": {
             "label": "Kategori",
             "placeholder": "Pilih kategori kendaraan"
+          },
+          "fuelType": {
+            "label": "Jenis Bahan Bakar",
+            "placeholder": "Pilih jenis bahan bakar"
           }
         }
       },

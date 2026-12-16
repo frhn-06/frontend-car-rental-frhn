@@ -5,6 +5,8 @@ import { IRemoveOneImage, IUnitDiscont, IUnitStatus, IUnitUpdate } from "@/types
 const UnitService = {
     create: (form: FormData) => API.post(`${endpoint.UNIT}`, form),
 
+    findAll: (params?: string) => API.get(`${endpoint.UNIT}/find-all${params && `?${params}`}`),
+
     findAllAdmin: (params: string) => API.get(`${endpoint.UNIT}/find-all-admin?${params}`),
 
     findAllAdminNonActive: () => API.get(`${endpoint.UNIT}/find-all-admin-nonactive`),

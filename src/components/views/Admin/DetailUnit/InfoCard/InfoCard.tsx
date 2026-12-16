@@ -35,6 +35,7 @@ const InfoCard = (props: Props) => {
 
     itemsSelectTransmission,
     itemsSelectCategory,
+    itemsSelectFuelType,
 
     isPending,
     isSuccess,
@@ -54,7 +55,8 @@ const InfoCard = (props: Props) => {
         dailyRate: Number(data.dailyRate),
         seatCapacity: data.seatCapacity,
         category: data.category,
-        transmission: data.transmission
+        transmission: data.transmission,
+        fuelType: data.fuelType
       })
     }
   },[data])
@@ -252,6 +254,19 @@ const InfoCard = (props: Props) => {
                   required
                   isInvalid={errors?.category !== undefined}
                   errorMessage={errors?.category?.message}
+                />
+              )} />
+              <Controller name="fuelType" control={control} render={({field}) => (
+                <InputSelectC 
+                  {...field}
+                  items={itemsSelectFuelType}
+                  label={t("fields.fuelType.label")}
+                  id="fuelType"
+                  labelSelect="FuelType"
+                  placeholder={t("fields.fuelType.placeholder")}
+                  required
+                  isInvalid={errors?.fuelType !== undefined}
+                  errorMessage={errors?.fuelType?.message}
                 />
               )} />
             </div>

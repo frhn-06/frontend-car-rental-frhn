@@ -29,6 +29,18 @@ const useCreateUnit = (func: () => void) => {
             label: "Automatic"
         }
     ]
+
+    const itemsSelectFuelType = [
+        {
+            value: "PETROL",
+            label: "Petrol"
+        },
+        {
+            value: "DIESEL",
+            label: "Diesel"
+        }
+    ]
+
     const itemsSelectCategory = [
         {
             value: "CITY_CAR",
@@ -93,6 +105,7 @@ const useCreateUnit = (func: () => void) => {
         form.append("seatCapacity", String( payload.seatCapacity));
         form.append("category", payload.category.toUpperCase());
         form.append("transmission", payload.transmission.toUpperCase());
+        form.append("fuelType", payload.fuelType.toUpperCase());
         form.append("image", payload.image);
         if(payload.images && payload.images.length > 0) {
             payload.images.forEach((image) => {
@@ -111,6 +124,7 @@ const useCreateUnit = (func: () => void) => {
 
         itemsSelectTransmission,
         itemsSelectCategory,
+        itemsSelectFuelType,
         
         isPending,
         isError,

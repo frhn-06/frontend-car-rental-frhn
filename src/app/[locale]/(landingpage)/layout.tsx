@@ -1,16 +1,19 @@
 import LandingPageShell from "@/components/layouts/LandingPageShell/LandingPageShell";
+import { getLocale } from "next-intl/server";
 
 type Props = {
   children: React.ReactNode;
 }
 
-export default function LandingPageLayout(props: Props) {
+export default async function LandingPageLayout(props: Props) {
   const {
     children
   } = props;
 
+  const locale = (await getLocale()) as "id" | "en";
+
   return (
-    <LandingPageShell>
+    <LandingPageShell locale={locale}>
       {children}
     </LandingPageShell>
   )

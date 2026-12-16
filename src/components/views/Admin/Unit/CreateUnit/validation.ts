@@ -19,6 +19,7 @@ export const UnitValidation = yup.object({
     dailyRate: yup.number().positive("Value most be a positive number").required("Unit daily rate is required"),
     category: yup.string().required("Unit category rate is required"),
     transmission: yup.string().required("Unit transmission is required"),
+    fuelType: yup.string().required("Unit fuel type is required"),
     image: validateImage,
     images: yup.array().of(validateImage)
 })

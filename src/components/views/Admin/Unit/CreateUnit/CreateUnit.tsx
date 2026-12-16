@@ -35,6 +35,7 @@ const CreateUnit = (props: Props) => {
 
     itemsSelectTransmission,
     itemsSelectCategory,
+    itemsSelectFuelType,
 
     isPending,
 
@@ -135,8 +136,6 @@ const CreateUnit = (props: Props) => {
                     errorMessage={errors?.year?.message}
                   />
                 )}/>
-              </div>
-              <div className="flex-1 flex flex-col gap-4">
                 <Controller name="seatCapacity" control={control} render={({field}) => (
                   <InputC 
                     {...field}
@@ -161,19 +160,8 @@ const CreateUnit = (props: Props) => {
                     errorMessage={errors?.dailyRate?.message}
                   />
                 )}/>
-                <Controller name="transmission" control={control} render={({field}) => (
-                  <InputSelectC 
-                    {...field}
-                    items={itemsSelectTransmission}
-                    label={t("fields.transmission.label")}
-                    id="transmission"
-                    labelSelect="Transmission"
-                    placeholder={t("fields.transmission.placeholder")}
-                    required
-                    isInvalid={errors?.transmission !== undefined}
-                    errorMessage={errors?.transmission?.message}
-                  />
-                )} />
+              </div>
+              <div className="flex-1 flex flex-col gap-4">
                 <Controller name="category" control={control} render={({field}) => (
                   <InputSelectC 
                     {...field}
@@ -187,14 +175,40 @@ const CreateUnit = (props: Props) => {
                     errorMessage={errors?.category?.message}
                   />
                 )} />
+                <Controller name="transmission" control={control} render={({field}) => (
+                  <InputSelectC 
+                    {...field}
+                    items={itemsSelectTransmission}
+                    label={t("fields.transmission.label")}
+                    id="transmission"
+                    labelSelect="Transmission"
+                    placeholder={t("fields.transmission.placeholder")}
+                    required
+                    isInvalid={errors?.transmission !== undefined}
+                    errorMessage={errors?.transmission?.message}
+                  />
+                )} />
+                <Controller name="fuelType" control={control} render={({field}) => (
+                  <InputSelectC 
+                    {...field}
+                    items={itemsSelectFuelType}
+                    label={t("fields.fuelType.label")}
+                    id="fuelType"
+                    labelSelect="FuelType"
+                    placeholder={t("fields.fuelType.placeholder")}
+                    required
+                    isInvalid={errors?.fuelType !== undefined}
+                    errorMessage={errors?.fuelType?.message}
+                  />
+                )} />
                 <Controller name="image" control={control} render={({field}) => (
                   <InputImageC
                     {...field}
                     label={t("fields.image.label")}
                     id="image"
                     action={{
-                      set: t("field.image.action"),
-                      change: t("field.image.change")
+                      set: t("fields.image.action"),
+                      change: t("fields.image.change")
                     }}
                     required
                     isInvalid={errors?.image !== undefined}
@@ -207,8 +221,8 @@ const CreateUnit = (props: Props) => {
                     label={t("fields.images.label")}
                     id="images"
                     action={{
-                      set: t("field.images.action"),
-                      change: t("field.images.change")
+                      set: t("fields.images.action"),
+                      change: t("fields.images.change")
                     }}
                     isInvalid={errors?.images !== undefined}
                     errorMessage={errors?.images?.message}

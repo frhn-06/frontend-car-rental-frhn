@@ -27,6 +27,16 @@ const useInfoCard = (id: string) => {
             label: "Automatic"
         }
     ]
+    const itemsSelectFuelType = [
+        {
+            value: "PETROL",
+            label: "Petrol"
+        },
+        {
+            value: "DIESEL",
+            label: "Diesel"
+        }
+    ]
     const itemsSelectCategory = [
         {
             value: "CITY_CAR",
@@ -97,6 +107,7 @@ const useInfoCard = (id: string) => {
 
         itemsSelectTransmission,
         itemsSelectCategory,
+        itemsSelectFuelType,
 
         mutate,
         isPending,
