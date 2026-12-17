@@ -1,6 +1,6 @@
-import LandingPage from "@/components/views/LandingPage/Home";
+import Home from "@/components/views/LandingPage/Home";
 
-export default async function Home() {
+export default async function PageHome() {
   const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/unit/find-all?limit=3&discount=true`, {
     next: {revalidate: 60}
   });
@@ -17,8 +17,7 @@ export default async function Home() {
 
   const result = await response.json();
 
-
   return (
-    <LandingPage discountUnits={result.data} />
+    <Home discountUnits={result.data} />
   )
 }

@@ -5,17 +5,19 @@ import UnitsSection from "./UnitsSection"
 
 type Props = {
   units: IUnit[]
+  locale: "id" | "en"
 }
 const Units = (props: Props) => {
   const {
-    units
+    units,
+    locale
   } = props;
 
   return (
     <div>
       <HeroSection />
 
-      <UnitsSection data={units} />
+      <UnitsSection data={units} locale={locale} />
     </div>
   )
 }

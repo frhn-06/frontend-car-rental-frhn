@@ -7,9 +7,9 @@ import FAQSection from "./FAQSection";
 type Props = {
   discountUnits: IUnit[] | []
 }
-const LandingPage = (props: Props) => {
+const Home = (props: Props) => {
   const {
-    discountUnits
+    discountUnits,
   } = props;
 
 
@@ -28,4 +28,4 @@ const LandingPage = (props: Props) => {
   )
 }
 
-export default LandingPage;
+export default Home;

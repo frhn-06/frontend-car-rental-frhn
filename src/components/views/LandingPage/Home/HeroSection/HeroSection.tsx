@@ -32,7 +32,9 @@ const HeroSection = () => {
                   href={`${unit.href}`}
                   className="flex items-center gap-2 text-white rounded-lg bg-primary px-6 py-3 text-xs md:text-sm"
                 >
-                  {unit.icon}
+                  <div className="w-8 h-8">
+                    {unit.icon}
+                  </div>
                   {unit.text}
                 </Link>
               ))}

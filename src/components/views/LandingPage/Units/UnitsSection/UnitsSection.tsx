@@ -1,15 +1,18 @@
 import { Link } from "@/i18n/navigation"
+import { UnitTypes } from "@/localconfigs/unitconfig"
 import { IUnit } from "@/types/unit"
 import { convertIDR } from "@/utils/convert"
 import { Fuel, LineDotTopVertical, UserRound } from "lucide-react"
 import Image from "next/image"
 
 type Props = {
-  data: IUnit[]
+  data: IUnit[];
+  locale: "id" | "en"
 }
 const UnitsSection = (props: Props) => {
   const {
-    data
+    data,
+    locale
   } = props;
 
   return(
@@ -19,6 +22,27 @@ const UnitsSection = (props: Props) => {
           <h1 className="text-2xl md:text-4xl text-foreground font-bold">
             Temukan promo rental mobil terbaik
           </h1>
+
+          <div className="flex flex-wrap gap-4">
+            <Link 
+              href={`/unit`}
+              className="flex items-center gap-2 text-white rounded-lg bg-primary px-6 py-3 text-xs md:text-sm"
+            >
+              {locale === "id" ? "SEMUA" : "ALL"}
+            </Link>
+            {UnitTypes.map((unit,i) => (
+              <Link 
+                key={i}
+                href={`${unit.href}`}
+                className="flex items-center gap-2 text-white rounded-lg bg-primary px-3 py-1 text-xs "
+              >
+                <div className="w-6 h-6">
+                  {unit.icon}
+                </div>
+                {unit.text}
+              </Link>
+            ))}
+          </div>
           
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">

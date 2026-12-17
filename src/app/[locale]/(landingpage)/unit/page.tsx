@@ -20,7 +20,7 @@ const PageUnit = async () => {
   const locale = (await getLocale()) as "id" | "en";
 
   return (
-    <Units units={result.data} />
+    <Units units={result.data} locale={locale} />
   )
 }
 

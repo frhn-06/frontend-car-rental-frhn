@@ -1,3 +1,3 @@
-import LandingPage from "./LandingPage";
+import Home from "./Home";
 
-export default LandingPage;
+export default Home;
