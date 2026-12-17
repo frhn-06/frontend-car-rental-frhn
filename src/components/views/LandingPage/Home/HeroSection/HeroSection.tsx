@@ -29,7 +29,7 @@ const HeroSection = () => {
               {UnitTypes.map((unit, i) => (
                 <Link 
                   key={i}
-                  href={`${unit.href}`}
+                  href={`/unit?category=${unit.href}#unit-list`}
                   className="flex items-center gap-2 text-white rounded-lg bg-primary px-6 py-3 text-xs md:text-sm"
                 >
                   <div className="w-8 h-8">

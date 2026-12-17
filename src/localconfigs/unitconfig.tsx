@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 
 export const UnitTypes = [
     {
-        href: "/CITY_CAR",
+        href: "CITY_CAR",
         text: "CITY_CAR",
         icon:   <Icon
                     icon="game-icons:city-car"
@@ -10,7 +10,7 @@ export const UnitTypes = [
                 />
     },
     {
-        href: "/HATCHBACK",
+        href: "HATCHBACK",
         text: "HATCHBACK",
         icon:   <Icon
                     icon="mdi:car-hatchback"
@@ -18,7 +18,7 @@ export const UnitTypes = [
                 />
     },
     {
-        href: "/SEDAN",
+        href: "SEDAN",
         text: "SEDAN",
         icon:   <Icon
                     icon="pinhead:sedan"
@@ -26,7 +26,7 @@ export const UnitTypes = [
                 />
     },
     {
-        href: "/MPV",
+        href: "MPV",
         text: "MPV",
         icon:   <Icon
                     icon="coolicons:suv"
@@ -34,7 +34,7 @@ export const UnitTypes = [
                 />
     },
     {
-        href: "/SUV",
+        href: "SUV",
         text: "SUV",
         icon:   <Icon
                     icon="tabler:car-suv"
@@ -42,7 +42,7 @@ export const UnitTypes = [
                 />
     },
     {
-        href: "/PICKUP",
+        href: "PICKUP",
         text: "PICKUP",
         icon:   <Icon
                     icon="boxicons:pickup-truck"

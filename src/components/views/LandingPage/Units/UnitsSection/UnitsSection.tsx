@@ -1,49 +1,140 @@
+"use client"
+
 import { Link } from "@/i18n/navigation"
 import { UnitTypes } from "@/localconfigs/unitconfig"
 import { IUnit } from "@/types/unit"
-import { convertIDR } from "@/utils/convert"
+import { cls } from "@/utils/cls"
 import { Fuel, LineDotTopVertical, UserRound } from "lucide-react"
 import Image from "next/image"
+import { useSearchParams } from "next/navigation"
+import useUnitSection from "./useUnitSection"
+import SelectPaginationC from "@/components/customUi/SelectPaginationC"
+import { convertFormatDate2, convertFormatTime, convertIDR } from "@/utils/convert"
 
 type Props = {
   data: IUnit[];
+  pagination: {total: number; limit: number; totalPage: number}
   locale: "id" | "en"
 }
 const UnitsSection = (props: Props) => {
   const {
     data,
+    pagination,
     locale
-  } = props;
+  } = props
+
+  const {
+    handleSelectPagination,
+
+    createCategoryUrl,
+
+    handleRemoveFilter
+  } = useUnitSection()
+
+  const searchParams = useSearchParams();
+  const params = new URLSearchParams(searchParams.toString());
+
+  const category = params.get("category")
+  const page = params.get("page") ?? 1;
+  const start = params.get("start")
+  const end = params.get("end")
+
+
+
+
+
+  const RenderLinksToAnCategory = () => (
+    <div className="flex flex-wrap gap-4">
+      <Link 
+        href={createCategoryUrl()}
+        scroll={false}
+        className={cls(
+          "flex items-center gap-2 text-white rounded-lg bg-primary px-3 py-1 text-xs", 
+          {
+            "text-primary bg-white border-2 border-primary font-semibold" : category === null
+          }
+        )}
+      >
+        {locale === "id" ? "SEMUA" : "ALL"}
+      </Link>
+      {UnitTypes.map((unit,i) => (
+        <Link 
+          key={i}
+          href={createCategoryUrl(unit?.href)}
+          scroll={false}
+          className={cls(
+            "flex items-center gap-2 text-white rounded-lg bg-primary px-3 py-1 text-xs",
+            {
+              "text-primary bg-white border-2 border-primary font-semibold" : category === unit.href
+            }
+          )}
+        >
+          <div className="w-6 h-6">
+            {unit.icon}
+          </div>
+          {unit.text}
+        </Link>
+      ))}
+    </div>
+  )
+
+
+
+  const RenderCategoryAndPeriodeInformation = () => (
+    (start !== null || end !== null || category !== null) && (
+      <div>
+        <p className="text-sm md:text-base text-muted-foreground ">
+          Menampilkan mobil sesuai kategori dan atau periode yang kamu pilih.
+        </p>
+
+        <div className="flex gap-3 mt-2">
+          {category !== null && (
+            <p className="rounded-xl px-2 py-0.6 bg-muted-foreground text-white text-sm">
+              Category: <span>{category}</span>
+            </p>
+          )}
+          {(start !== null && end !== null) && (
+            <p className="rounded-xl px-2 py-0.6 bg-muted-foreground text-white text-sm">
+              {convertFormatDate2(start)}, {convertFormatTime(start)} WIB - {convertFormatDate2(new Date(end))},  {convertFormatTime(end)} WIB
+            </p>
+          )}
+        </div>
+      </div>
+    )
+  )
+
 
   return(
-    <section className="bg-white">
+    <section className="bg-white" id="unit-list">
       <div className="py-24 w-full max-w-6xl mx-auto">
         <div className="flex flex-col gap-10 p-4">
           <h1 className="text-2xl md:text-4xl text-foreground font-bold">
             Temukan promo rental mobil terbaik
           </h1>
 
-          <div className="flex flex-wrap gap-4">
-            <Link 
-              href={`/unit`}
-              className="flex items-center gap-2 text-white rounded-lg bg-primary px-6 py-3 text-xs md:text-sm"
-            >
-              {locale === "id" ? "SEMUA" : "ALL"}
-            </Link>
-            {UnitTypes.map((unit,i) => (
-              <Link 
-                key={i}
-                href={`${unit.href}`}
-                className="flex items-center gap-2 text-white rounded-lg bg-primary px-3 py-1 text-xs "
+          <div className="flex flex-col gap-4">
+            {RenderLinksToAnCategory()}
+
+            {RenderCategoryAndPeriodeInformation()}
+
+            {(start !== null && end !== null) && (
+              <button 
+                className="w-fit px-4 py-1 rounded-lg bg-primary text-white font-medium border-2 border-primary text-center" 
+                onClick={() => handleRemoveFilter(["start", "end"])}
               >
-                <div className="w-6 h-6">
-                  {unit.icon}
-                </div>
-                {unit.text}
-              </Link>
-            ))}
+                Hilangkan semua periode
+              </button>
+            )}
           </div>
-          
+
+
+          {Number(pagination.totalPage) > 1 && (
+            <SelectPaginationC
+              currentPage={Number(page)}
+              totalPage={Number(pagination.totalPage)}
+              onSelectPagination={handleSelectPagination}
+            />
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {data.map((unit, i) => (
@@ -115,10 +206,12 @@ const UnitsSection = (props: Props) => {
             
           </div>
 
-          {data.length >= 9 && (
-            <Link href={""} className="w-fit mx-auto hover:underline hover:underline-offset-2">
-              Tampilkan lainnya
-            </Link>
+          {Number(pagination.totalPage) > 1 && (
+            <SelectPaginationC
+              currentPage={Number(page)}
+              totalPage={Number(pagination.totalPage)}
+              onSelectPagination={handleSelectPagination}
+            />
           )}
         </div>
       </div>

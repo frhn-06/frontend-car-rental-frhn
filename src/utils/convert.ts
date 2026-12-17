@@ -17,6 +17,29 @@ export const convertFormatDate = (date: Date) : string => {
     })
 }
 
+export const convertFormatDate2 = (date: Date | string) : string => {
+    let data = date
+    if(typeof date === "string") {
+        data = new Date(date)
+    }
+    return (data as Date).toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+    })
+}
+
+export const convertFormatTime = (date: Date | string) : string => {
+    let data = date
+    if(typeof date === "string") {
+        data = new Date(date)
+    }
+    return (data as Date).toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit"
+    })
+}
+
 
 export const createFormatDate = (date: Date | undefined, time: string | undefined) => {
     if(date && time) {

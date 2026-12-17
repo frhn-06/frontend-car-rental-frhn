@@ -3,11 +3,15 @@
 import { useState } from "react";
 import SelectDate from "./SelectDate";
 
+type Props = {
+  locale: "id" | "en"
+}
 
-const HeroSection = () => {
+const HeroSection = (props: Props) => {
+  const {
+    locale
+  } = props
 
-  const [startDate, setStartDate] = useState<string>();
-  const [endDate, setEndDate] = useState<string>();
 
 
   return (
@@ -20,10 +24,7 @@ const HeroSection = () => {
             Temukan promo rental mobil terbaik
           </h1>
           
-          <SelectDate 
-            setStartDate={setStartDate}
-            setEndDate={setEndDate}
-          />
+          <SelectDate locale={locale} />
         </div>
       </div>
     </section>

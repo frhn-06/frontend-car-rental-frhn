@@ -1,22 +1,23 @@
-
+"use client"
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { cls } from "@/utils/cls";
 import { convertFormatDate, createFormatDate } from "@/utils/convert";
-import { SetStateAction, useState } from "react";
+import { X } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 
 type Props = {
-  setStartDate: React.Dispatch<SetStateAction<string | undefined>>;
-  setEndDate: React.Dispatch<SetStateAction<string | undefined>>;
+  locale: "id" | "en"
 }
 
 
 const SelectDate = (props: Props) => {
   const {
-    setStartDate,
-    setEndDate
+    locale
   } = props;
 
   const [startInputDate, setStartInputDate] = useState<Date>()
@@ -24,12 +25,48 @@ const SelectDate = (props: Props) => {
   const [startTime, setStartTime] = useState<string>()
   const [endTime, setEndTime] = useState<string>()
 
+  const [errorRequired, setErrorRequired] = useState<string>();
+
+
+  const router = useRouter()
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const params = new URLSearchParams(searchParams.toString());
+  
+
   const handleSelectDate = () => {
-    const dateReady = createFormatDate(startInputDate, startTime);
+    const startReady = createFormatDate(startInputDate, startTime);
     const endReady = createFormatDate(endInputDate, endTime);
 
-    if(dateReady) setStartDate(dateReady.toISOString())
-    if(endReady) setEndDate(endReady.toISOString())
+    if(!startReady || !endReady) {
+      const errMsg = 
+        locale === "id" ? "Waktu mulai boking dan waktu selesai boking harus diisi semua" :
+        "Start date and end date most is required";
+      setErrorRequired(errMsg);
+      return
+    }
+    if((startReady.getTime() || endReady.getTime()) <= new Date().getTime()) {
+      const errMsg = 
+        locale === "id" ? "Waktu mulai boking atau waktu selesai boking sudah terlewat" :
+        "Start date and or date be after now";
+      setErrorRequired(errMsg);
+      return
+    }
+    if(startReady.getTime() >= endReady.getTime()) {
+      const errMsg = 
+        locale === "id" ? "Waktu mulai boking harus sebelum waktu selesai boking" :
+        "Start date be before end date";
+      setErrorRequired(errMsg);
+      return
+    }
+
+    const startDate = startReady.toISOString();
+    const endDate = endReady.toISOString();
+    
+    params.set("start", String(startDate));
+    params.set("end", String(endDate));
+
+    router.replace(`${pathname}?${params}#unit-list`)
   }
 
 
@@ -37,7 +74,7 @@ const SelectDate = (props: Props) => {
 
   return (
 
-    <div className="w-full max-w-4xl bg-primary p-4">
+    <div className="w-full max-w-4xl bg-primary p-4 rounded-xl">
       <div className="flex flex-col lg:flex-row gap-2">
         <div className="shrink-0 flex flex-col lg:flex-row gap-1 rounded-2xl overflow-hidden">
           <div className="grid grid-cols-2 gap-1">
@@ -128,6 +165,15 @@ const SelectDate = (props: Props) => {
           </span>      
         </div>
       </div>
+
+      {errorRequired && (      
+        <div className="flex items-center gap-4 text-red-500 bg-red-200 mt-4 px-1.5 py-0.5 rounded-2xl w-fit text-xs">
+          <span>
+            {errorRequired}
+          </span>
+          <X className="cursor-pointer h-4 w-4" onClick={() => setErrorRequired(undefined)} />
+        </div>
+      )}
     </div>
   )
 }

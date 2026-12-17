@@ -4,7 +4,10 @@ import { IUnit } from "@/types/unit"
 import UnitsSection from "./UnitsSection"
 
 type Props = {
-  units: IUnit[]
+  units: {
+    data: IUnit[] | [],
+    pagination: {total: number; limit: number; totalPage: number}
+  }
   locale: "id" | "en"
 }
 const Units = (props: Props) => {
@@ -15,9 +18,9 @@ const Units = (props: Props) => {
 
   return (
     <div>
-      <HeroSection />
+      <HeroSection locale={locale} />
 
-      <UnitsSection data={units} locale={locale} />
+      <UnitsSection data={units.data} pagination={units.pagination} locale={locale} />
     </div>
   )
 }
