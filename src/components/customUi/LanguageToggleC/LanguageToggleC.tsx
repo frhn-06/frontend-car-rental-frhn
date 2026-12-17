@@ -1,5 +1,6 @@
+"use client"
+import { Link, usePathname } from "@/i18n/navigation";
 import { cls } from "@/utils/cls";
-import Link from "next/link"
 
 interface TypeProps {
   locale: "id" | "en";
@@ -11,10 +12,15 @@ const LanguageToggleC = (props: TypeProps) => {
     type
   } = props
 
+  const pathname = usePathname()
+
+  const nextLocale = locale === "id" ? "en" : "id";
+
   return (
     <Link 
       className="flex gap-2 items-center cursor-pointer hover:bg-foreground/10 active:bg-gray-500 p-2 rounded-2xl"
-      href={locale === "id" ? "en" : "id"}
+      href={pathname}
+      locale={nextLocale}
     >
       <div className={cls("flex gap-1", locale === "en" && "flex-row-reverse")}>
         <div className="relative">
