@@ -13,6 +13,8 @@ const UnitService = {
 
     findById: (id: string) => API.get(`${endpoint.UNIT}/find-one/${id}`),
 
+    findBySlug: (slug: string) => API.get(`${endpoint.UNIT}/find-by-slug/${slug}`),
+
     updateInfo: (id:string, payload: IUnitUpdate) => API.patch(`${endpoint.UNIT}/update-info/${id}`, payload),
 
     updateImage: (id: string, form: FormData) => API.patch(`${endpoint.UNIT}/update-image/${id}`, form),

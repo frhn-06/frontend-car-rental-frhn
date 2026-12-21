@@ -24,7 +24,7 @@ const PromotionSection = () => {
             className="w-full"
           />
 
-          <Link href={"/units"} className="block absolute inset-0 bg-foreground/40" />
+          <div className="absolute inset-0 bg-foreground/40" />
 
           <div className="absolute inset-0 flex flex-col justify-center p-4">
             <h2 className="text-2xl md:text-4xl w-2/3 text-white font-bold">
@@ -33,7 +33,7 @@ const PromotionSection = () => {
             <p className="text-gray-200 mt-2 md:mt-4">
               {t("description")}
             </p>
-            <Link href="/discount-units" className="mt-3 md:mt-6 w-fit px-3 py-2 rounded-lg bg-primary text-white">
+            <Link href="/unit#unit-list" className="mt-3 md:mt-6 w-fit px-3 py-2 rounded-lg bg-primary text-white">
               {t("linkToExplore")}
             </Link>
           </div>

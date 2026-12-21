@@ -31,6 +31,95 @@
 
 
 
+  "UnitPage": {
+    "HeroSection": {
+      "title": "Find the Right Car for Your Journey",
+      "selectFilterPeriode": {
+        "startDate": "Pickup Date",
+        "startTime": "Pickup Time",
+        "endDate": "Return Date",
+        "endTime": "Return Time",
+        "search": "Find a Car"
+      }
+    },
+    "ListUnitSection": {
+      "Title": {
+        "unitAll": "Explore All Cars",
+        "unitCategory": "{category} Cars",
+        "unitPeriode": "Available for {startAt} to {endAt}",
+        "unitCategoryAndPeriode": "Available {category} Cars"
+      },
+      "description": "Find a car that suits your needs and travel schedule.",
+      "clearPeriodeFilterButton": "Clear Date Filters"
+    }
+  },
+
+
+
+
+
+  "DetailUnitPage": {
+    "OrderCard": {
+      "CheckingUnit": {
+        "fields": {
+          "startDate": {
+            "label": "Pickup Date"
+          },
+          "startTime": {
+            "label": "Pickup Time"
+          },
+          "endDate": {
+            "label": "Return Date"
+          },
+          "endTime": {
+            "label": "Return Time"
+          }
+        },
+        "check": "Check Availability"
+      },
+      "DialogOrder": {
+        "title": "Your Selected Car Is Available!",
+        "description1": "{name} is available from {startAt} to {endAt}.",
+        "description2": "Continue your booking and choose a payment method to complete your order.",
+        "cancel": "Change Schedule",
+        "priceInfo": {
+          "title": "Price Details",
+          "normalPrice": "Regular Daily Rate",
+          "discountPrice": "Discount Amount",
+          "fixPrice": "Final Daily Rate"
+        },
+        "Order": {
+          "fields": {
+            "paymentType": {
+              "label": "Payment Method",
+              "placeholder": "Select a payment method"
+            }
+          },
+          "order": "Continue Booking"
+        }
+      }
+    },
+    "InfoCard": {
+      "title": "Car Specifications",
+      "specifics": {
+        "capacity": {
+          "label": "Passenger Capacity"
+        },
+        "transmission": {
+          "label": "Transmission"
+        },
+        "fuel": {
+          "label": "Fuel Type"
+        },
+        "year": {
+          "label": "Model Year"
+        }
+      }
+    }
+  },
+
+
+
 
 
   "RegisterPage": {

@@ -6,6 +6,7 @@ import { cls } from "@/utils/cls";
 import { useEffect, useState } from "react";
 import { listNavbar } from "./listNavbar";
 import LanguageToggleC from "@/components/customUi/LanguageToggleC";
+import { useSession } from "next-auth/react";
 
 type Props = {
   locale: "id" | "en"
@@ -13,8 +14,9 @@ type Props = {
 const Navbar = (props: Props) => {
   const {
     locale
-  } = props
+  } = props;
 
+  const { data: session, status } = useSession();
 
   const [openNavbar, setOpenNavbar] = useState(false)
 
@@ -36,7 +38,9 @@ const Navbar = (props: Props) => {
   },[])
 
   
-
+  if(status === "loading") {
+    return null
+  }
 
   return (
     <div className="relative">
@@ -74,20 +78,29 @@ const Navbar = (props: Props) => {
               locale={locale}
               type="static"
             />
-            <div className="hidden md:flex gap-1 items-center">
-              <Link
-                href={`/login`}
+            {session ? (
+              <Link 
+                href={`/dashboard`}
                 className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
               >
-                {locale === "id" ? "Masuk" : "Sign In"}
+                Dashboard
               </Link>
-              <Link
-                href={`/register`}
-                className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
-              >
-                {locale === "id" ? "Daftar" : "Sign Up"}
-              </Link>
-            </div>
+            ):(
+              <div className="hidden md:flex gap-1 items-center">
+                <Link
+                  href={`/login`}
+                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
+                >
+                  {locale === "id" ? "Masuk" : "Sign In"}
+                </Link>
+                <Link
+                  href={`/register`}
+                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
+                >
+                  {locale === "id" ? "Daftar" : "Sign Up"}
+                </Link>
+              </div>              
+            )}
 
             <NavbarToggleC
               onOpen={setOpenNavbar}
@@ -132,20 +145,29 @@ const Navbar = (props: Props) => {
                 locale={locale}
                 type="scroll"
               />
-              <div className="hidden md:flex gap-1 items-center">
-                <Link
-                  href={`/login`}
-                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-foreground text-primary-foreground"
+              {session ? (
+               <Link 
+                  href={`/dashboard`}
+                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
                 >
-                  {locale === "id" ? "Masuk" : "Sign In"}
+                  Dashboard
                 </Link>
-                <Link
-                  href={`/register`}
-                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-foreground text-primary-foreground"
-                >
-                  {locale === "id" ? "Daftar" : "Sign Up"}
-                </Link>
-              </div>
+              ):(
+                <div className="hidden md:flex gap-1 items-center">
+                  <Link
+                    href={`/login`}
+                    className="text-xs md:text-sm px-3 py-1 rounded-lg bg-foreground text-primary-foreground"
+                  >
+                    {locale === "id" ? "Masuk" : "Sign In"}
+                  </Link>
+                  <Link
+                    href={`/register`}
+                    className="text-xs md:text-sm px-3 py-1 rounded-lg bg-foreground text-primary-foreground"
+                  >
+                    {locale === "id" ? "Daftar" : "Sign Up"}
+                  </Link>
+                </div>
+              )}
 
               <NavbarToggleC
                 onOpen={setOpenNavbar}
@@ -183,20 +205,29 @@ const Navbar = (props: Props) => {
         
         </div>
 
-        <div className="flex flex-col gap-1">
-          <Link
-            href={`/login`}
-            className="text-center text-xs md:text-sm px-3 py-1 rounded-sm bg-foreground text-primary-foreground"
+        {session ? (
+          <Link 
+            href={`/dashboard`}
+            className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
           >
-            {locale === "id" ? "Masuk" : "Sign In"}
+            Dashboard
           </Link>
-          <Link
-            href={`/register`}
-            className="text-center text-xs md:text-sm px-3 py-1 rounded-sm bg-foreground text-primary-foreground"
-          >
-            {locale === "id" ? "Daftar" : "Sign Up"}
-          </Link>
-        </div>
+        ):(
+          <div className="flex flex-col gap-1">
+            <Link
+              href={`/login`}
+              className="text-center text-xs md:text-sm px-3 py-1 rounded-sm bg-foreground text-primary-foreground"
+            >
+              {locale === "id" ? "Masuk" : "Sign In"}
+            </Link>
+            <Link
+              href={`/register`}
+              className="text-center text-xs md:text-sm px-3 py-1 rounded-sm bg-foreground text-primary-foreground"
+            >
+              {locale === "id" ? "Daftar" : "Sign Up"}
+            </Link>
+          </div>
+        )}
       </div>
 
       <div 

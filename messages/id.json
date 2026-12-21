@@ -28,6 +28,93 @@
     }
   },
 
+  
+
+  "UnitPage": {
+    "HeroSection": {
+      "title": "Temukan Mobil yang Tepat untuk Perjalananmu",
+      "selectFilterPeriode": {
+        "startDate": "Tanggal Pengambilan",
+        "startTime": "Waktu Pengambilan",
+        "endDate": "Tanggal Pengembalian",
+        "endTime": "Waktu Pengembalian",
+        "search": "Cari Mobil"
+      }
+    },
+    "ListUnitSection": {
+      "Title": {
+        "unitAll": "Semua Pilihan Mobil",
+        "unitCategory": "Pilihan Mobil {category}",
+        "unitPeriode": "Tersedia untuk {startAt} sampai {endAt}",
+        "unitCategoryAndPeriode": "Mobil {category} yang Tersedia"
+      },
+      "description": "Temukan mobil yang sesuai dengan kebutuhan dan jadwal perjalananmu.",
+      "clearPeriodeFilterButton": "Hapus Filter Periode"
+    }
+  },
+
+
+
+  "DetailUnitPage": {
+    "OrderCard": {
+      "CheckingUnit": {
+        "fields": {
+          "startDate": {
+            "label": "Tanggal Pengambilan"
+          },
+          "startTime": {
+            "label": "Waktu Pengambilan"
+          },
+          "endDate": {
+            "label": "Tanggal Pengembalian"
+          },
+          "endTime": {
+            "label": "Waktu Pengembalian"
+          }
+        },
+        "check": "Cek Ketersediaan"
+      },
+      "DialogOrder": {
+        "title": "Mobil Tersedia untuk Tanggal Pilihanmu!",
+        "description1": "{name} tersedia untuk periode {startAt} sampai dengan {endAt}.",
+        "description2": "Lanjutkan pemesanan dan pilih metode pembayaran untuk menyelesaikan pesananmu.",
+        "cancel": "Ubah Jadwal",
+        "priceInfo": {
+          "title": "Rincian Harga",
+          "normalPrice": "Harga Normal / Hari",
+          "discountPrice": "Potongan Harga",
+          "fixPrice": "Harga Setelah Diskon / Hari"
+        },
+        "Order": {
+          "fields": {
+            "paymentType": {
+              "label": "Metode Pembayaran",
+              "placeholder": "Pilih metode pembayaran"
+            }
+          },
+          "order": "Lanjutkan Pemesanan"
+        }
+      }
+    },
+    "InfoCard": {
+      "title": "Spesifikasi Mobil",
+      "specifics": {
+        "capacity": {
+          "label": "Kapasitas Penumpang"
+        },
+        "transmission": {
+          "label": "Transmisi"
+        },
+        "fuel": {
+          "label": "Bahan Bakar"
+        },
+        "year": {
+          "label": "Tahun Produksi"
+        }
+      }
+    }
+  },
+
 
   "RegisterPage": {
     "title": "Buat Akun",

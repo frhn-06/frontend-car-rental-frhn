@@ -2,6 +2,7 @@
 import HeroSection from "./HeroSection"
 import { IUnit } from "@/types/unit"
 import UnitsSection from "./UnitsSection"
+import { useState } from "react"
 
 type Props = {
   units: {
@@ -16,11 +17,40 @@ const Units = (props: Props) => {
     locale
   } = props;
 
+  const [startInputDate, setStartInputDate] = useState<Date>()
+  const [endInputDate, setEndInputDate] = useState<Date>()
+  const [startTime, setStartTime] = useState<string>()
+  const [endTime, setEndTime] = useState<string>()
+
+  const clearInputSelectDate = () => {
+    setStartInputDate(undefined)
+    setEndInputDate(undefined)
+    setStartTime(undefined)
+    setEndTime(undefined)
+  }
+
   return (
     <div>
-      <HeroSection locale={locale} />
+      <HeroSection 
+        locale={locale}
 
-      <UnitsSection data={units.data} pagination={units.pagination} locale={locale} />
+        startInputDate={startInputDate}
+        setStartInputDate={setStartInputDate}
+        endInputDate={endInputDate}
+        setEndInputDate={setEndInputDate}
+        startTime={startTime}
+        setStartTime={setStartTime}
+        endTime={endTime}
+        setEndTime={setEndTime}
+      />
+
+      <UnitsSection 
+        data={units.data} 
+        pagination={units.pagination} 
+        locale={locale}
+
+        clearInputSelectDate={clearInputSelectDate}
+      />
     </div>
   )
 }

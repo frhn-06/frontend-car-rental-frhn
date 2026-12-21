@@ -10,17 +10,22 @@ import { useSearchParams } from "next/navigation"
 import useUnitSection from "./useUnitSection"
 import SelectPaginationC from "@/components/customUi/SelectPaginationC"
 import { convertFormatDate2, convertFormatTime, convertIDR } from "@/utils/convert"
+import { useTranslations } from "next-intl"
 
 type Props = {
   data: IUnit[];
   pagination: {total: number; limit: number; totalPage: number}
   locale: "id" | "en"
+
+  clearInputSelectDate: () => void;
 }
 const UnitsSection = (props: Props) => {
   const {
     data,
     pagination,
-    locale
+    locale,
+
+    clearInputSelectDate
   } = props
 
   const {
@@ -34,14 +39,57 @@ const UnitsSection = (props: Props) => {
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
 
-  const category = params.get("category")
-  const page = params.get("page") ?? 1;
-  const start = params.get("start")
-  const end = params.get("end")
+  const categoryParam = params.get("category")
+  const pageParam = params.get("page") ?? 1;
+  const startParam = params.get("start")
+  const endParam = params.get("end")
 
 
 
+  const t = useTranslations("UnitPage.ListUnitSection");
 
+  const setTitle = () => {
+    if(!categoryParam && !(startParam && endParam)) {
+      return (
+        <h1 className="text-2xl md:text-4xl text-foreground font-bold">
+          {t("Title.unitAll")}
+        </h1>
+      )
+    }
+    if(categoryParam && !(startParam && endParam)) {
+      return (
+        <h1 className="text-2xl md:text-4xl text-foreground font-bold">
+          {t("Title.unitCategory", {category: categoryParam})}
+        </h1>
+      ) 
+    }
+    if(!categoryParam && (startParam && endParam)) {
+      return (
+        <h1 className="text-2xl md:text-4xl text-foreground font-bold">
+          {t("Title.unitPeriode", {
+            startAt: convertFormatDate2(startParam),
+            endAt: convertFormatDate2(endParam)
+          })}
+        </h1>
+        )
+    }
+    if(categoryParam && (startParam && endParam)) {
+      return (
+        <>
+          <h1 className="text-2xl md:text-4xl text-foreground font-bold">
+            {t("Title.unitPeriode", {
+              startAt: convertFormatDate2(startParam),
+              endAt: convertFormatDate2(endParam)
+            })}
+          </h1>
+          <h2 className="mt-2 md:text-xl text-foreground font-medium">
+            {t("Title.unitCategory", {category: categoryParam})}            
+          </h2>
+        </>
+      )
+    }
+
+  }
 
   const RenderLinksToAnCategory = () => (
     <div className="flex flex-wrap gap-4">
@@ -51,7 +99,7 @@ const UnitsSection = (props: Props) => {
         className={cls(
           "flex items-center gap-2 text-white rounded-lg bg-primary px-3 py-1 text-xs", 
           {
-            "text-primary bg-white border-2 border-primary font-semibold" : category === null
+            "text-primary bg-white border-2 border-primary font-semibold" : categoryParam === null
           }
         )}
       >
@@ -65,7 +113,7 @@ const UnitsSection = (props: Props) => {
           className={cls(
             "flex items-center gap-2 text-white rounded-lg bg-primary px-3 py-1 text-xs",
             {
-              "text-primary bg-white border-2 border-primary font-semibold" : category === unit.href
+              "text-primary bg-white border-2 border-primary font-semibold" : categoryParam === unit.href
             }
           )}
         >
@@ -81,21 +129,21 @@ const UnitsSection = (props: Props) => {
 
 
   const RenderCategoryAndPeriodeInformation = () => (
-    (start !== null || end !== null || category !== null) && (
+    (startParam !== null || endParam !== null || categoryParam !== null) && (
       <div>
         <p className="text-sm md:text-base text-muted-foreground ">
-          Menampilkan mobil sesuai kategori dan atau periode yang kamu pilih.
+          {t("description")}
         </p>
 
         <div className="flex gap-3 mt-2">
-          {category !== null && (
+          {categoryParam !== null && (
             <p className="rounded-xl px-2 py-0.6 bg-muted-foreground text-white text-sm">
-              Category: <span>{category}</span>
+              Category: <span>{categoryParam}</span>
             </p>
           )}
-          {(start !== null && end !== null) && (
+          {(startParam !== null && endParam !== null) && (
             <p className="rounded-xl px-2 py-0.6 bg-muted-foreground text-white text-sm">
-              {convertFormatDate2(start)}, {convertFormatTime(start)} WIB - {convertFormatDate2(new Date(end))},  {convertFormatTime(end)} WIB
+              {convertFormatDate2(startParam)}, {convertFormatTime(startParam)} WIB - {convertFormatDate2(new Date(endParam))},  {convertFormatTime(endParam)} WIB
             </p>
           )}
         </div>
@@ -104,33 +152,42 @@ const UnitsSection = (props: Props) => {
   )
 
 
+
+  const RenderButtonClearPeriodefilter = () => (
+    <button 
+      className="w-fit px-4 py-1 rounded-lg bg-primary text-white font-medium border-2 border-primary text-center" 
+      onClick={() => {
+        handleRemoveFilter(["start", "end"])
+        clearInputSelectDate()
+      }}
+    >
+      {t("clearPeriodeFilterButton")}
+    </button>
+  )
+
+
   return(
     <section className="bg-white" id="unit-list">
       <div className="py-24 w-full max-w-6xl mx-auto">
         <div className="flex flex-col gap-10 p-4">
-          <h1 className="text-2xl md:text-4xl text-foreground font-bold">
-            Temukan promo rental mobil terbaik
-          </h1>
+          <div>
+            {setTitle()}
+          </div>
 
           <div className="flex flex-col gap-4">
             {RenderLinksToAnCategory()}
 
             {RenderCategoryAndPeriodeInformation()}
 
-            {(start !== null && end !== null) && (
-              <button 
-                className="w-fit px-4 py-1 rounded-lg bg-primary text-white font-medium border-2 border-primary text-center" 
-                onClick={() => handleRemoveFilter(["start", "end"])}
-              >
-                Hilangkan semua periode
-              </button>
+            {(startParam !== null && endParam !== null) && (
+              RenderButtonClearPeriodefilter()
             )}
           </div>
 
 
           {Number(pagination.totalPage) > 1 && (
             <SelectPaginationC
-              currentPage={Number(page)}
+              currentPage={Number(pageParam)}
               totalPage={Number(pagination.totalPage)}
               onSelectPagination={handleSelectPagination}
             />
@@ -140,7 +197,7 @@ const UnitsSection = (props: Props) => {
             {data.map((unit, i) => (
               <Link 
                 key={i}
-                href={""} 
+                href={`/unit/${unit.slug}`} 
                 className="min-h-48 rounded-2xl shadow-[0_0_4px_2px_rgba(0,0,0,0.1)] cursor-pointer"
               >
                 <div className="p-4 flex flex-col gap-4 border-b border-muted">
@@ -156,11 +213,19 @@ const UnitsSection = (props: Props) => {
                       </div>
                       <div className="flex items-center text-xs gap-1 px-3 py-1 bg-gray-200 font-semibold text-foreground rounded-sm">
                         <Fuel className="h-4 w-4" />
-                        <span>{unit.fuelType}</span>
+                        <span>
+                          {
+                            unit.fuelType === "PETROL" ? 
+                            locale === "id" ? "BENSIN" : unit.fuelType :
+                            locale === "id" ? "SOLAR" : unit.fuelType
+                          }
+                        </span>
                       </div>
                       <div className="flex items-center text-xs gap-1 px-3 py-1 bg-gray-200 font-semibold text-foreground rounded-sm">
                         <LineDotTopVertical className="h-4 w-4" />
-                        <span>{unit.transmission}</span>
+                        <span>
+                          {unit.transmission}
+                        </span>
                       </div>
                     </div>
 
@@ -183,7 +248,9 @@ const UnitsSection = (props: Props) => {
                         Promo {unit.discount}%
                       </span>
                     )}
-                    <span className="text-xs text-muted-foreground">Mulai</span>
+                    <span className="text-xs text-muted-foreground">
+                      {locale === "id" ? "Mulai" : "Starting"}
+                    </span>
                   </div>
                   
                   <div className="flex gap-2">
@@ -198,7 +265,7 @@ const UnitsSection = (props: Props) => {
                     )}
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    perhari
+                    {locale === "id" ? "/Perhari" : "/Perday"}
                   </p>
                 </div>
               </Link>
@@ -208,7 +275,7 @@ const UnitsSection = (props: Props) => {
 
           {Number(pagination.totalPage) > 1 && (
             <SelectPaginationC
-              currentPage={Number(page)}
+              currentPage={Number(pageParam)}
               totalPage={Number(pagination.totalPage)}
               onSelectPagination={handleSelectPagination}
             />

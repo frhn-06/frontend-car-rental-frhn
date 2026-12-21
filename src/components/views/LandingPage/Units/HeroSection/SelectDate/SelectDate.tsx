@@ -7,23 +7,38 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { cls } from "@/utils/cls";
 import { convertFormatDate, createFormatDate } from "@/utils/convert";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { SetStateAction, useState } from "react";
 
 type Props = {
-  locale: "id" | "en"
+  locale: "id" | "en";
+
+  startInputDate: Date | undefined
+  setStartInputDate: React.Dispatch<SetStateAction<Date | undefined>>
+  endInputDate: Date | undefined
+  setEndInputDate: React.Dispatch<SetStateAction<Date | undefined>>
+  startTime: string | undefined
+  setStartTime: React.Dispatch<SetStateAction<string | undefined>>
+  endTime: string | undefined
+  setEndTime: React.Dispatch<SetStateAction<string | undefined>>
 }
 
 
 const SelectDate = (props: Props) => {
   const {
-    locale
+    locale,
+
+    startInputDate,
+    setStartInputDate,
+    endInputDate,
+    setEndInputDate,
+    startTime,
+    setStartTime,
+    endTime,
+    setEndTime
   } = props;
 
-  const [startInputDate, setStartInputDate] = useState<Date>()
-  const [endInputDate, setEndInputDate] = useState<Date>()
-  const [startTime, setStartTime] = useState<string>()
-  const [endTime, setEndTime] = useState<string>()
 
   const [errorRequired, setErrorRequired] = useState<string>();
 
@@ -34,6 +49,10 @@ const SelectDate = (props: Props) => {
   const params = new URLSearchParams(searchParams.toString());
   
 
+
+  const t = useTranslations("UnitPage.HeroSection.selectFilterPeriode");
+
+
   const handleSelectDate = () => {
     const startReady = createFormatDate(startInputDate, startTime);
     const endReady = createFormatDate(endInputDate, endTime);
@@ -43,6 +62,9 @@ const SelectDate = (props: Props) => {
         locale === "id" ? "Waktu mulai boking dan waktu selesai boking harus diisi semua" :
         "Start date and end date most is required";
       setErrorRequired(errMsg);
+      setTimeout(() => {
+        setErrorRequired(undefined)  
+      },5000)
       return
     }
     if((startReady.getTime() || endReady.getTime()) <= new Date().getTime()) {
@@ -50,6 +72,9 @@ const SelectDate = (props: Props) => {
         locale === "id" ? "Waktu mulai boking atau waktu selesai boking sudah terlewat" :
         "Start date and or date be after now";
       setErrorRequired(errMsg);
+      setTimeout(() => {
+        setErrorRequired(undefined)  
+      },5000)
       return
     }
     if(startReady.getTime() >= endReady.getTime()) {
@@ -57,6 +82,9 @@ const SelectDate = (props: Props) => {
         locale === "id" ? "Waktu mulai boking harus sebelum waktu selesai boking" :
         "Start date be before end date";
       setErrorRequired(errMsg);
+      setTimeout(() => {
+        setErrorRequired(undefined)  
+      },5000)
       return
     }
 
@@ -80,7 +108,7 @@ const SelectDate = (props: Props) => {
           <div className="grid grid-cols-2 gap-1">
             <div className="bg-white flex flex-col gap-1 px-3 py-2 justify-between">
               <p className="text-sm text-foreground">
-                Tanggal mulai boking
+                {t("startDate")}
               </p>
               <Popover>
                 <PopoverTrigger render={
@@ -103,7 +131,7 @@ const SelectDate = (props: Props) => {
 
             <div className="bg-white flex flex-col gap-1 px-3 py-2 justify-between">
               <p className="text-sm text-foreground">
-                Waktu mulai boking
+                {t("startTime")}
               </p>
               <Input
                 type="time"
@@ -119,7 +147,7 @@ const SelectDate = (props: Props) => {
           <div className="grid grid-cols-2 gap-1">
             <div className="bg-white flex flex-col gap-1 px-3 py-2 justify-between">
               <p className="text-sm text-foreground">
-                Tanggal selesai boking
+                {t("endDate")}
               </p>
               <Popover>
                 <PopoverTrigger render={
@@ -142,7 +170,7 @@ const SelectDate = (props: Props) => {
 
             <div className="bg-white flex flex-col gap-1 px-3 py-2 justify-between">
               <p className="text-sm text-foreground">
-                Waktu selesai boking
+                {t("endTime")}
               </p>
               <Input
                 type="time"
@@ -161,19 +189,23 @@ const SelectDate = (props: Props) => {
           onClick={handleSelectDate}
         >
           <span>
-            Cari
+            {t("search")}
           </span>      
         </div>
       </div>
 
-      {errorRequired && (      
-        <div className="flex items-center gap-4 text-red-500 bg-red-200 mt-4 px-1.5 py-0.5 rounded-2xl w-fit text-xs">
-          <span>
-            {errorRequired}
-          </span>
-          <X className="cursor-pointer h-4 w-4" onClick={() => setErrorRequired(undefined)} />
-        </div>
-      )}
+
+
+      <div className={cls(
+        "opacity-0 flex items-center gap-4 text-red-500 bg-red-200 mt-4 px-1.5 py-0.5 rounded-2xl w-fit text-xs",
+        errorRequired && "opacity-100"
+        )}
+      >
+        <span>
+          {errorRequired}
+        </span>
+        <X className="cursor-pointer h-4 w-4" onClick={() => setErrorRequired(undefined)} />
+      </div>
     </div>
   )
 }

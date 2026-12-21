@@ -53,3 +53,20 @@ export const createFormatDate = (date: Date | undefined, time: string | undefine
 
     return undefined
 }
+
+
+export const convertStringToDate = (string: string) => {
+    const date = new Date(string);
+    
+    return date;
+}
+
+export const convertToLocaleDateFull = (date: Date) => {
+    return date.toLocaleString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    })
+}

@@ -1,17 +1,37 @@
 "use client"
 
-import { useState } from "react";
+import { useTranslations } from "next-intl";
 import SelectDate from "./SelectDate";
+import { SetStateAction } from "react";
 
 type Props = {
   locale: "id" | "en"
+
+  startInputDate: Date | undefined
+  setStartInputDate: React.Dispatch<SetStateAction<Date | undefined>>
+  endInputDate: Date | undefined
+  setEndInputDate: React.Dispatch<SetStateAction<Date | undefined>>
+  startTime: string | undefined
+  setStartTime: React.Dispatch<SetStateAction<string | undefined>>
+  endTime: string | undefined
+  setEndTime: React.Dispatch<SetStateAction<string | undefined>>
 }
 
 const HeroSection = (props: Props) => {
   const {
-    locale
+    locale,
+
+    startInputDate,
+    setStartInputDate,
+    endInputDate,
+    setEndInputDate,
+    startTime,
+    setStartTime,
+    endTime,
+    setEndTime
   } = props
 
+  const t = useTranslations("UnitPage.HeroSection");
 
 
   return (
@@ -21,10 +41,21 @@ const HeroSection = (props: Props) => {
 
         <div className="relative h-full w-full p-4 flex flex-col items-center justify-center gap-6">
           <h1 className="text-4xl md:text-6xl text-white font-bold">
-            Temukan promo rental mobil terbaik
+            {t("title")}
           </h1>
           
-          <SelectDate locale={locale} />
+          <SelectDate 
+            locale={locale} 
+            
+            startInputDate={startInputDate}
+            setStartInputDate={setStartInputDate}
+            endInputDate={endInputDate}
+            setEndInputDate={setEndInputDate}
+            startTime={startTime}
+            setStartTime={setStartTime}
+            endTime={endTime}
+            setEndTime={setEndTime}
+          />
         </div>
       </div>
     </section>

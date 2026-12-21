@@ -13,9 +13,10 @@ import { cls } from "@/utils/cls";
 import { ReactNode } from "react";
 import { ControllerRenderProps } from "react-hook-form";
 import { IUnit } from "@/types/unit";
+import { IOrderPayload } from "@/types/order";
 
 type Props = Omit<
-  ControllerRenderProps<IUnit>,
+  ControllerRenderProps<IUnit | IOrderPayload>,
   "value" | "onChange"
 > & {
   items: { label: ReactNode; value: string }[];
