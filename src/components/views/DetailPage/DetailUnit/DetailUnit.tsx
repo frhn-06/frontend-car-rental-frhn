@@ -1,7 +1,7 @@
 import { IUnit } from "@/types/unit";
-import OrderInput from "./OrderInput"
 import UnitImage from "./UnitImage";
 import UnitInfo from "./UnitInfo";
+import BookingInput from "./BookingInput";
 
 type Props = {
   locale: "id" | "en";
@@ -31,7 +31,7 @@ const DetailUnit = (props: Props) => {
           </div>
 
           <div className="flex-4 p-4">
-            <OrderInput
+            <BookingInput
               data={unit} 
               locale={locale} 
             />

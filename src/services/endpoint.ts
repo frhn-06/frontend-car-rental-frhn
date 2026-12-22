@@ -3,7 +3,8 @@ const endpoint = {
     AUTH: "/auth",
     UNIT: "/unit",
     STAFF: "/staff",
-    ORDER: "/order"
+    BOOKING: "/booking",
+    SETTING: "/setting"
 }
 
 export default endpoint;

@@ -29,6 +29,20 @@ export const convertFormatDate2 = (date: Date | string) : string => {
     })
 }
 
+export const convertFormatDate3 = (date: Date | string) : string => {
+    let data = date
+    if(typeof date === "string") {
+        data = new Date(date)
+    }
+    return (data as Date).toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    })
+}
+
 export const convertFormatTime = (date: Date | string) : string => {
     let data = date
     if(typeof date === "string") {

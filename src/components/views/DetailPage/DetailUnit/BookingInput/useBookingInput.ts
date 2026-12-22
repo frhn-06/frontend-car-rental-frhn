@@ -1,16 +1,16 @@
-import OrderService from "@/services/orderService";
-import { IAvailableChecking, IDataDialog, IReadyPayloadAvailableChecking } from "@/types/order";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import { validaitonAvailableChecking } from "./validation";
 import {  createFormatDate } from "@/utils/convert";
 import { useState } from "react";
+import BookingService from "@/services/bookingService";
+import { validaitonAvailableChecking } from "./validation";
+import { IAvailableChecking, IDataDialog, IReadyPayloadAvailableChecking } from "@/types/booking";
 
 
 
-const useOrderInput = (unitId: number, func: () => void) => {
-    const [dataDialogOrder, setDataDialogOrder] = useState<IDataDialog>()
+const useBookingnput = (unitId: number, func: () => void) => {
+    const [dataDialogBooking, setDataDialogBooking] = useState<IDataDialog>()
 
     const {
         control: controlAvailableChecking,
@@ -23,7 +23,7 @@ const useOrderInput = (unitId: number, func: () => void) => {
     })
 
     const availableChecking = async (payload: IReadyPayloadAvailableChecking) => {
-        const {data} = await OrderService.availableChecking(payload);
+        const {data} = await BookingService.availableChecking(payload);
         return data.data
     }
 
@@ -42,7 +42,7 @@ const useOrderInput = (unitId: number, func: () => void) => {
         },
         onSuccess: (data) => {
             func();
-            setDataDialogOrder({
+            setDataDialogBooking({
                 unitId: data.unitId,
                 startAt: data.startAt,
                 endAt: data.endAt
@@ -82,9 +82,9 @@ const useOrderInput = (unitId: number, func: () => void) => {
         onChecking,
 
 
-        dataDialogOrder,
-        setDataDialogOrder
+        dataDialogBooking,
+        setDataDialogBooking
     }
 }
 
-export default useOrderInput
+export default useBookingnput

@@ -2,15 +2,14 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { IAvailableCheckingDTO } from "@/components/views/DetailPage/DetailUnit/OrderInput/validation";
-import { IOrderPayload } from "@/types/order";
+import { IAvailableChecking, IBookingPayload } from "@/types/booking";
 import { cls } from "@/utils/cls";
 import { convertFormatDate } from "@/utils/convert";
 import { ChevronDownIcon } from "lucide-react";
 import { SetStateAction } from "react";
 import { ControllerRenderProps } from "react-hook-form";
 
-type Props = Omit<ControllerRenderProps<IOrderPayload | IAvailableCheckingDTO>, "value" | "onChange"> & {
+type Props = Omit<ControllerRenderProps<IBookingPayload | IAvailableChecking>, "value" | "onChange"> & {
   label: string;
 
   open: boolean;

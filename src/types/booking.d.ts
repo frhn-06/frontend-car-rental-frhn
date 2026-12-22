@@ -1,5 +1,5 @@
 
-export type IOrderPayload = {
+export type IBookingPayload = {
     paymentType: string;
     startAt: string;
     endAt: string;
@@ -23,4 +23,3 @@ export type IDataDialog = {
     startAt: string;
     endAt: string;
 }
-

@@ -1,12 +1,11 @@
 
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { IAvailableCheckingDTO } from "@/components/views/DetailPage/DetailUnit/OrderInput/validation";
-import { IOrderPayload } from "@/types/order";
+import { IAvailableChecking, IBookingPayload } from "@/types/booking";
 import { cls } from "@/utils/cls";
 import { ControllerRenderProps } from "react-hook-form";
 
-type Props = Omit<ControllerRenderProps<IOrderPayload | IAvailableCheckingDTO>, "value" | "onChange"> & {
+type Props = Omit<ControllerRenderProps<IBookingPayload | IAvailableChecking>, "value" | "onChange"> & {
   label: string;
 
   value: string;
@@ -36,7 +35,7 @@ const InputSelectTimeC = (props: Props) => {
           type="time"
           id="time-picker-optional"
           step="1800"
-          className={cls("w-full bg-white", {
+          className={cls("w-full bg-white text-sm", {
             "border-2 border-red-500" : isError,
             "text-gray-400" : !value
           })}

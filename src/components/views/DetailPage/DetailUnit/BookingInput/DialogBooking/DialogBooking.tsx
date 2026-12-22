@@ -7,15 +7,16 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
-import React, { SetStateAction, useEffect } from "react";
-import useDialogOrder from "./useDialogOrder";
-import { IDataDialog } from "@/types/order";
+import React, { SetStateAction, useEffect, useState } from "react";
+import useDialogOrder from "./useDialogBooking";
 import { IUnit } from "@/types/unit";
-import { convertDiscount, convertIDR, convertStringToDate, convertToLocaleDateFull } from "@/utils/convert";
+import { convertFormatDate3, convertIDR, convertStringToDate } from "@/utils/convert";
 import InputSelectC from "@/components/customUi/InputSelectC";
 import { Controller } from "react-hook-form";
 import { Spinner } from "@/components/ui/spinner";
 import { useTranslations } from "next-intl";
+import { IDataDialog } from "@/types/booking";
+import { countTotalDailyRatePerPeriode, countTotalDailyRatePerPEriodeDp } from "@/utils/booking";
 
 type Props = {
   dataDialog: IDataDialog | undefined
@@ -25,7 +26,7 @@ type Props = {
   unit: IUnit;
 }
 
-const DialogOrder = (props: Props) => {
+const DialogBooking = (props: Props) => {
   const {
     dataDialog,
     open,
@@ -35,31 +36,39 @@ const DialogOrder = (props: Props) => {
 
 
   const {
-    controlOrder,
-    handleSubmitOrder,
-    errorsOrder,
-    resetOrder,
+    controlBooking,
+    handleSubmitBooking,
+    errorsBooking,
+    resetBooking,
     
-    isPendingOrder,
+    isPendingBooking,
     
-    onOrder,
+    onBooking,
     
-    selectItemsPayment
+    selectItemsPayment,
+
+    dataSetting,
   } = useDialogOrder(() => {onOpen(false)})
 
   useEffect(() => {
-    if(dataDialog) resetOrder(dataDialog)
+    if(dataDialog) resetBooking(dataDialog)
   },[dataDialog])
 
-  
 
-  const t = useTranslations("DetailUnitPage.OrderCard.DialogOrder")
+  const t = useTranslations("DetailUnitPage.BookingCard.DialogBooking")
   
+  const [showInfoDp, setShowInfoDp] = useState(false)
+
+  const totalDaily = countTotalDailyRatePerPeriode(Number(unit?.dailyRate), new Date(dataDialog?.startAt as string), new Date(dataDialog?.endAt as string))
+
+  const startAllShort = convertFormatDate3(convertStringToDate(`${dataDialog?.startAt}`)) + " WIB"
+  const endAllShort = convertFormatDate3(convertStringToDate(`${dataDialog?.endAt}`)) + " WIB"
 
   return (
     <Dialog open={open} onOpenChange={(open) => {
       if(!open) {
-        resetOrder();
+        resetBooking();
+        setShowInfoDp(false)
       }
       onOpen(open)
     }}>
@@ -74,13 +83,6 @@ const DialogOrder = (props: Props) => {
         <div>
           <div className="flex flex-col gap-1">
             <p className="text-foreground text-sm md:text-base">
-              {t("description1", {
-                name: unit.name,
-                startAt: convertToLocaleDateFull(convertStringToDate(`${dataDialog?.startAt}`)) + " WIB",
-                endAt: convertToLocaleDateFull(convertStringToDate(`${dataDialog?.endAt}`)) + " WIB"
-              })}
-            </p>
-            <p className="text-foreground text-sm md:text-base">
               {t("description2")}
             </p>
             <p className="text-foreground text-sm md:text-base">
@@ -94,34 +96,51 @@ const DialogOrder = (props: Props) => {
                 {t("priceInfo.discountPrice")}: {unit.discount > 0 ? `${unit.discount}%` : "-"}
               </li>
               <li className="list-disc list-inside text-foreground text-sm md:text-base">
-                {t("priceInfo.fixPrice")}: Rp. {convertIDR(convertDiscount(Number(unit.dailyRate), unit.discount))}      
+                {t("priceInfo.period")}: {startAllShort} - {endAllShort}  
+              </li>
+              <li className="list-disc list-inside text-foreground text-sm md:text-base">
+                <b>{t("priceInfo.total")}: Rp. {convertIDR(totalDaily)}</b>  
               </li>
             </ul>
           </div>
 
-          <form onSubmit={handleSubmitOrder(onOrder)}>
+          <form onSubmit={handleSubmitBooking(onBooking)}>
             <div className="mt-6">
-              <Controller control={controlOrder} name="paymentType" render={({field}) => (
+              <Controller control={controlBooking} name="paymentType" render={({field}) => (
                 <InputSelectC 
                   {...field}
                   items={selectItemsPayment}
-                  label={t("Order.fields.paymentType.label")}
+                  label={t("Booking.fields.paymentType.label")}
                   id="paymentType"
                   labelSelect="PaymentType"
-                  placeholder={t("Order.fields.paymentType.placeholder")}
+                  placeholder={t("Booking.fields.paymentType.placeholder")}
                   required
-                  isInvalid={errorsOrder?.paymentType !== undefined}
-                  errorMessage={errorsOrder?.paymentType?.message}
+                  isInvalid={errorsBooking?.paymentType !== undefined}
+                  errorMessage={errorsBooking?.paymentType?.message}
+                  onChange={(value) => {
+                    field.onChange(value);
+                    if(value === "DOWN_PAYMENT") {
+                      setShowInfoDp(true)
+                    } else {
+                      setShowInfoDp(false)
+                    }
+                  }}
                 />
               )} />
+
+              {showInfoDp && (
+                <p className="mt-3 text-foreground text-sxs md:text-sm font-medium">
+                  DP {dataSetting?.dpPercentage}% (Rp. {convertIDR(countTotalDailyRatePerPEriodeDp(totalDaily, dataSetting?.dpPercentage))})
+                </p>
+              )}
             </div>
 
             <Button 
               type="submit"
-              disabled={isPendingOrder}
+              disabled={isPendingBooking}
               className="w-full mt-6"
             >
-              {isPendingOrder ? <Spinner /> : t("Order.order")}
+              {isPendingBooking ? <Spinner /> : t("Booking.booking")}
             </Button>
           </form>
         </div>
@@ -131,8 +150,12 @@ const DialogOrder = (props: Props) => {
             render={
               <Button 
                 variant="outline"
-                disabled={isPendingOrder}
+                disabled={isPendingBooking}
                 className="w-full"
+                onClick={() => {
+                  resetBooking()
+                  setShowInfoDp(false)
+                }}
               >
                 {t("cancel")}
               </Button>
@@ -144,4 +167,4 @@ const DialogOrder = (props: Props) => {
   )
 }
 
-export default DialogOrder
+export default DialogBooking

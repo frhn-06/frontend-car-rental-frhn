@@ -56,7 +56,7 @@
 
 
   "DetailUnitPage": {
-    "OrderCard": {
+    "BookingCard": {
       "CheckingUnit": {
         "fields": {
           "startDate": {
@@ -74,7 +74,7 @@
         },
         "check": "Cek Ketersediaan"
       },
-      "DialogOrder": {
+      "DialogBooking": {
         "title": "Mobil Tersedia untuk Tanggal Pilihanmu!",
         "description1": "{name} tersedia untuk periode {startAt} sampai dengan {endAt}.",
         "description2": "Lanjutkan pemesanan dan pilih metode pembayaran untuk menyelesaikan pesananmu.",
@@ -83,16 +83,18 @@
           "title": "Rincian Harga",
           "normalPrice": "Harga Normal / Hari",
           "discountPrice": "Potongan Harga",
-          "fixPrice": "Harga Setelah Diskon / Hari"
+          "fixPrice": "Harga Setelah Diskon / Hari",
+          "period": "Periode sewa",
+          "total": "Total"
         },
-        "Order": {
+        "Booking": {
           "fields": {
             "paymentType": {
               "label": "Metode Pembayaran",
               "placeholder": "Pilih metode pembayaran"
             }
           },
-          "order": "Lanjutkan Pemesanan"
+          "booking": "Lanjutkan Pemesanan"
         }
       }
     },

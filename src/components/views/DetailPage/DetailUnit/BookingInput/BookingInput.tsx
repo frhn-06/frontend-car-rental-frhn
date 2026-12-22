@@ -1,6 +1,5 @@
 "use client"
 import { Card, CardContent } from "@/components/ui/card"
-import useOrderInput from "./useOrderInput";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
@@ -8,9 +7,10 @@ import InputSelectDateC from "@/components/customUi/InputSelectDateC";
 import InputSelectTimeC from "@/components/customUi/InputSelectTimeC";
 import { IUnit } from "@/types/unit";
 import { convertDiscount, convertIDR } from "@/utils/convert";
-import DialogOrder from "./DialogOrder";
 import { Spinner } from "@/components/ui/spinner";
 import { useTranslations } from "next-intl";
+import DialogBooking from "./DialogBooking";
+import useBookingInput from "./useBookingInput";
 
 type Props = {
   locale: "id" | "en";
@@ -18,7 +18,7 @@ type Props = {
 }
 
 
-const OrderInput = (props: Props) => {
+const BookingInput = (props: Props) => {
   const {
     locale,
     data
@@ -35,16 +35,16 @@ const OrderInput = (props: Props) => {
     
     onChecking,
 
-    dataDialogOrder,
-    setDataDialogOrder
+    dataDialogBooking,
+    setDataDialogBooking
 
-  } = useOrderInput(data?.id, () => {setOpenOrderDialog(true)})
+  } = useBookingInput(data?.id, () => {setOpenOrderDialog(true)})
 
   const [openStartDateInput, setOpeStartDateInput] = useState(false)
   const [openEndDateInput, setOpeEndDateInput] = useState(false)
 
 
-  const t = useTranslations("DetailUnitPage.OrderCard.CheckingUnit")
+  const t = useTranslations("DetailUnitPage.BookingCard.CheckingUnit")
 
   return (
     <Card>
@@ -126,11 +126,11 @@ const OrderInput = (props: Props) => {
           </form>
         </div>
 
-        <DialogOrder
+        <DialogBooking
           open={openOrderDialog}
           onOpen={setOpenOrderDialog}
-          dataDialog={dataDialogOrder}
-          setDataDialog={setDataDialogOrder}
+          dataDialog={dataDialogBooking}
+          setDataDialog={setDataDialogBooking}
           unit={data}
         />
       </CardContent>
@@ -138,4 +138,4 @@ const OrderInput = (props: Props) => {
   )
 }
 
-export default OrderInput
+export default BookingInput
