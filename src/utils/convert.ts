@@ -27,6 +27,7 @@ export const convertFormatDate2 = (date: Date | string) : string => {
         data = new Date(date)
     }
     return (data as Date).toLocaleDateString("id-ID", {
+        timeZone: "Asia/Jakarta",
         day: "2-digit",
         month: "short",
         year: "numeric",
@@ -39,6 +40,7 @@ export const convertFormatDate3 = (date: Date | string) : string => {
         data = new Date(date)
     }
     return (data as Date).toLocaleDateString("id-ID", {
+        timeZone: "Asia/Jakarta",
         day: "2-digit",
         month: "short",
         year: "numeric",
@@ -81,6 +83,7 @@ export const convertStringToDate = (string: string) => {
 
 export const convertToLocaleDateFull = (date: Date) => {
     return date.toLocaleString("id-ID", {
+        timeZone: "Asia/Jakarta",
         day: "numeric",
         month: "long",
         year: "numeric",
