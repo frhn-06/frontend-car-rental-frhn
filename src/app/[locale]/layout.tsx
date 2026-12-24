@@ -7,6 +7,7 @@ import { getMessages, getLocale } from "next-intl/server";
 import QueryProvider from "@/providers/QueryProvider";
 import AuthProvider from "@/providers/AuthProvider";
 import React from "react";
+import Script from "next/script";
 
 
 const geistMono = Geist_Mono({
@@ -47,6 +48,12 @@ export default async function RootLayout({children} : Readonly<{children: React.
           </QueryProvider>
         </NextIntlClientProvider>
       </body>
+
+      <Script
+        src="https://app.sandbox.midtrans.com/snap/snap.js"
+        data-client-key={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY}
+        strategy="afterInteractive"
+      />
     </html>
   )
 }

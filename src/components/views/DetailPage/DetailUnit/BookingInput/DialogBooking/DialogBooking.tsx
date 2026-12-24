@@ -106,6 +106,11 @@ const DialogBooking = (props: Props) => {
 
           <form onSubmit={handleSubmitBooking(onBooking)}>
             <div className="mt-6">
+              {errorsBooking.root?.message && (
+                <p className="text-sm text-destructive mb-3">
+                  {errorsBooking.root.message}
+                </p>
+              )}
               <Controller control={controlBooking} name="paymentType" render={({field}) => (
                 <InputSelectC 
                   {...field}

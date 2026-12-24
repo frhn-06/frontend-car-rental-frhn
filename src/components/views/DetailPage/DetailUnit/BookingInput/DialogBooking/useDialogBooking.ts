@@ -3,10 +3,14 @@ import { useForm } from "react-hook-form"
 import { validaitonBooking } from "./validation"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import BookingService from "@/services/bookingService"
-import { IBookingPayload } from "@/types/booking"
+import { IBookingPayload, IBookingResponse } from "@/types/booking"
 import SettingService from "@/services/setting.service"
+import { useRouter } from "@/i18n/navigation"
 
 const useDialogBooking = (func: () => void) => {
+    const router = useRouter();
+
+
     const {
         control: controlBooking,
         handleSubmit: handleSubmitBooking,
@@ -44,8 +48,48 @@ const useDialogBooking = (func: () => void) => {
                 message: error.message
             })
         },
-        onSuccess: () => {
-            func();
+        onSuccess: (data: IBookingResponse) => {
+            func()
+
+            const { snapToken } = data.payment;
+            
+
+            if (!snapToken) {
+                setErrorBooking("root", {
+                type: "server",
+                message: "Token pembayaran belum tersedia."
+                });
+                return;
+            }
+
+            if (!window.snap) {
+                setErrorBooking("root", {
+                type: "server",
+                message: "Midtrans belum siap. Silakan coba lagi."
+                });
+                return;
+            }
+
+            window.snap.pay(snapToken, {
+                 onSuccess: (result) => {
+                    console.log("Payment success:", result);
+                    router.push(result.finish_redirect_url ?? "/booking/finish");
+                },
+
+                onPending: (result) => {
+                    console.log("Payment pending:", result);
+                    router.push(result.finish_redirect_url ?? "/booking/finish");
+                },
+
+                onError: (result) => {
+                    console.log("Payment error:", result);
+                    router.push(result.finish_redirect_url ?? "/booking/finish");
+                },
+
+                onClose: () => {
+                    console.log("Payment popup closed");
+                }
+            });
         }
     })  
     
@@ -73,7 +117,7 @@ const useDialogBooking = (func: () => void) => {
             startAt: new Date(payload.startAt).toISOString(),
             endAt: new Date(payload.endAt).toISOString(),
         }
-        console.log(data)
+        mutateBooking(data)
     }
 
 
@@ -85,7 +129,6 @@ const useDialogBooking = (func: () => void) => {
         resetBooking,
         setValueBooking,
 
-        mutateBooking,
         isPendingBooking,
         isSuccessBooking,
         isErrorBooking,

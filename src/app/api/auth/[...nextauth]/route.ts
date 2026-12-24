@@ -29,6 +29,7 @@ export const authOptions: NextAuthOptions = {
                 const identifier = credentials?.identifier;
                 const password = credentials?.password;
 
+                // const responseLogin = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_LOCAL}/auth/login`, {
                 const responseLogin = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/login`, {
                     method: "POST",
                     headers: {
@@ -48,6 +49,7 @@ export const authOptions: NextAuthOptions = {
                     throw Error("Email / name or password is wrong");
                 }
 
+                // const responseGetMe = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_LOCAL}/auth/me`, {
                 const responseGetMe = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/me`, {
                     method: "GET",
                     headers: {
@@ -81,6 +83,7 @@ export const authOptions: NextAuthOptions = {
             async authorize(credentials) {
                 const id = credentials?.id;
 
+                // const responseLogin = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_LOCAL}/auth/login-after-register`, {
                 const responseLogin = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/login-after-register`, {
                     method: "POST",
                     headers: {
@@ -103,6 +106,7 @@ export const authOptions: NextAuthOptions = {
                     throw Error("Failed login")
                 }
 
+                // const responseGetMe = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_LOCAL}/auth/me`, {
                 const responseGetMe = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/me`, {
                     method: "GET",
                     headers: {

@@ -115,6 +115,12 @@ const BookingInput = (props: Props) => {
                 )} />
               </div>
 
+              {errorsAvailableChecking?.root && (
+                <p className="text-sm text-destructive ">
+                  {errorsAvailableChecking.root.message}
+                </p>
+              )}
+
               <Button 
                 type="submit"
                 disabled={isPendingAvailableChecking}  
