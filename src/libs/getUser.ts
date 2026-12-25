@@ -11,7 +11,7 @@ export async function getAuthUser() {
     console.log("session ", session)
 
     // Belum login NextAuth
-    if (!session?.user?.accessToken) {
+    if (!session) {
         return {
             authenticated: false,
             user: null,
@@ -20,7 +20,7 @@ export async function getAuthUser() {
     }
 
     // Ambil access token BE dari JWT NextAuth
-    const accessToken = session.user.accessToken;
+    const accessToken = session.accessToken;
     if (typeof accessToken !== "string" || !accessToken) {
         return {
             authenticated: false,
@@ -44,8 +44,14 @@ export async function getAuthUser() {
     console.log(response)
     console.log(response.status)
 
+    const result = await response.json();
+
     // Token BE expired atau tidak valid
-    if (response.status === 401) {
+    if (
+        response.status === 401 || 
+        result.meta.message === "jwt expired"  ||
+        result.meta.message === "unauthorized"
+    ) {
         return {
             authenticated: false,
             user: null,
@@ -55,9 +61,9 @@ export async function getAuthUser() {
 
     if (!response.ok) {
         throw new Error("Gagal memverifikasi user ke backend");
+        // throw new Error("Gagal memverifikasi user ke backend");
     }
 
-    const result = await response.json();
 
     return {
         authenticated: true,
