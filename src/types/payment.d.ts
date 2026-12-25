@@ -9,7 +9,7 @@ export type IPayment = {
     method: string
     status: string
 
-    transactionId: string
+    orderId: string
     paidAt: Date
 
     snapToken: string

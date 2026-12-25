@@ -127,7 +127,7 @@ const PaymentSuccess = (props: Props) => {
               ID Transaksi
             </span>
             <span className="max-w-[60%] break-all text-right text-xs font-medium">
-              {data.transactionId}
+              {data.orderId}
             </span>
           </div>
 

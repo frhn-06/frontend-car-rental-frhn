@@ -17,8 +17,8 @@ const PagePaymentResult = async (props: Props) => {
   const {order_id} = await searchParams;
 
 
-  // const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_LOCAL}/payment/find-by-transaction/${order_id}`,{next: {revalidate: 60}});
-  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/payment/find-by-transaction/${order_id}`,{next: {revalidate: 60}});
+  // const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_LOCAL}/payment/find-by-orderid/${order_id}`,{next: {revalidate: 60}});
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/payment/find-by-orderid/${order_id}`,{next: {revalidate: 60}});
 
   if (!response.ok) {
     console.error(
