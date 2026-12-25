@@ -533,5 +533,87 @@
         }
       }
     }
+  },
+
+
+
+
+
+
+
+
+
+  "PaymentPage": {
+    "Success": {
+      "HeaderAndAmount": {
+        "title": "Payment Successful!",
+        "description": "Your payment has been successfully processed. Thank you for trusting us with your journey.",
+        "amountTitle": "Total Payment"
+      },
+      "BookingInformation": {
+        "title": "Booking Information",
+        "list": {
+          "bookingCodeItem": "Booking Code",
+          "bookingStatusItem": "Booking Status",
+          "bookingPeriodeItem": {
+            "title": "Rental Period",
+            "start": "Rental Start",
+            "end": "Rental End"
+          }
+        }
+      },
+      "PaymentDetail": {
+        "title": "Payment Details",
+        "list": {
+          "idTransactionItem": "Transaction ID",
+          "paymentTypeItem": "Payment Type",
+          "paymentMethodItem": "Payment Method",
+          "paymentDateItem": "Payment Date",
+          "totalItem": "Total Paid"
+        }
+      },
+      "Alert": {
+        "text": "Keep this booking information as your payment receipt. Please arrive at the rental location according to your scheduled vehicle pickup time."
+      },
+      "Action": {
+        "backButton": "Back to Home",
+        "showMyBookingButton": "View My Bookings"
+      }
+    },
+
+    "Pending": {
+      "Header": {
+        "title": "Awaiting Payment",
+        "description": "Complete your payment to confirm your booking."
+      },
+      "ExpiredWarning": {
+        "title": "Payment Deadline",
+        "text": "Payment must be completed before:",
+        "warning": "If the deadline passes, your booking will expire and can no longer be continued."
+      },
+      "Action": {
+        "continueButton": "Continue Payment",
+        "description": "Did you close the payment popup? Click the button above to reopen it."
+      }
+    },
+    
+    "Failed": {
+      "Header": {
+        "title": "Payment Unsuccessful",
+        "description": "Something went wrong while processing your payment. Please check your transaction status before trying again."
+      },
+      "PaymentInformation": {
+        "totalItem": "Total Payment"
+      },
+      "Warning": {
+        "description": "Do not make another payment until you have confirmed that the previous transaction was unsuccessful. You can check your payment status on the My Bookings page."
+      },
+      "Action": {
+        "backButton": "Back to Home",
+        "statusCheckingButton": "Check Booking Status"
+      }
+    }
   }
+
+
 }

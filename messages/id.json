@@ -536,5 +536,78 @@
         }
       }
     }
+  },
+
+
+
+  "PaymentPage": {
+    "Success": {
+      "HeaderAndAmount": {
+        "title": "Pembayaran berhasil!",
+        "description": "Pembayaran kamu telah berhasil diproses. Terima kasih telah mempercayakan perjalananmu kepada kami.",
+        "amountTitle": "Total pembayaran"
+      },
+      "BookingInformation": {
+        "title": "Informasi Booking",
+        "list": {
+          "bookingCodeItem": "Kode Booking",
+          "bookingStatusItem": "Status Booking",
+          "bookingPeriodeItem": {
+            "title": "Periode Rental",
+            "start": "Mulai Rental",
+            "end": "Selesai Rental"
+          } 
+        }
+      },
+      "PaymentDetail": {
+        "title": "Rincian Pembayaran",
+        "list": {
+          "idTransactionItem": "ID Transaksi",
+          "paymentTypeItem": "Jenis Pembayaran",
+          "paymentMethodItem": "Metode Pembayaran",
+          "paymentDateItem": "Waktu Pembayaran",
+          "totalItem": "Total Dibayar"
+        }
+      },
+      "Alert": {
+        "text": "Simpan informasi booking ini sebagai bukti pembayaran. Silakan datang ke lokasi rental sesuai jadwal pengambilan kendaraan."
+      },
+      "Action": {
+        "backButton": "Kembali ke Beranda",
+        "showMyBookingButton": "Lihat Booking Saya"
+      }
+    },
+    "Pending": {
+      "Header": {
+        "title": "Menunggu Pembayaran",
+        "description": "Selesaikan pembayaran untuk mengonfirmasi booking kamu."
+      },
+      "ExpiredWarning": {
+        "title": "Batas Waktu Pembayaran",
+        "text": "Pembayaran harus diselesaikan sebelum:",
+        "warning": "Jika melewati batas waktu, booking akan kedaluwarsa dan tidak dapat dilanjutkan."
+      },
+      "Action": {
+        "continueButton": "Lanjutkan Pembayaran",
+        "description": "Popup pembayaran sebelumnya tertutup? Klik tombol di atas untuk membukanya kembali."
+      }
+    },
+    "Failed": {
+      "Header": {
+        "title": "Pembayaran Belum Berhasil",
+        "description": "Terjadi kendala saat memproses pembayaran kamu. Silakan periksa status transaksi sebelum mencoba kembali."
+      },
+      "PaymentInformation": {
+        "totalItem": "Total Pembayaran"
+      },
+      "Warning": {
+        "description": "Jangan melakukan pembayaran ulang sebelum memastikan transaksi sebelumnya belum berhasil. Status pembayaran dapat diperiksa melalui halaman Booking Saya."
+      },
+      "Action": {
+        "backButton": "Kembali Ke Beranda",
+        "statusCheckingButton": "Periksa Status Booking"
+        
+      }
+    }
   }
 }

@@ -1,9 +1,11 @@
 "use client"
 import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 import { useRouter } from "@/i18n/navigation"
 import { IPayment } from "@/types/payment"
 import { convertIDR, convertToLocaleDateFull } from "@/utils/convert"
 import { AlertTriangle, Clock, CreditCard } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 type Props = {
@@ -51,21 +53,22 @@ const PaymentPending = (props: Props) => {
     });
   };
 
+  const t = useTranslations("PaymentPage.Pending")
 
   return (
     <div className="space-y-6">
-      {/* Status */}
+      {/* Header */}
       <div className="text-center space-y-3">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
           <Clock className="h-8 w-8 text-amber-600" />
         </div>
 
         <h1 className="text-2xl font-bold">
-          Menunggu Pembayaran
+          {t("Header.title")}
         </h1>
 
         <p className="text-sm text-muted-foreground">
-          Selesaikan pembayaran untuk mengonfirmasi booking kamu.
+          {t("Header.description")}
         </p>
 
         <p className="text-2xl font-bold">
@@ -77,11 +80,11 @@ const PaymentPending = (props: Props) => {
       <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 space-y-2">
         <div className="flex items-center gap-2 font-semibold text-amber-800">
           <AlertTriangle className="h-5 w-5" />
-          Batas Waktu Pembayaran
+          {t("ExpiredWarning.title")}
         </div>
 
         <p className="text-sm text-amber-800">
-          Pembayaran harus diselesaikan sebelum:
+          {t("ExpiredWarning.description")}
         </p>
 
         <p className="font-semibold text-amber-900">
@@ -89,12 +92,11 @@ const PaymentPending = (props: Props) => {
         </p>
 
         <p className="text-xs text-amber-700">
-          Jika melewati batas waktu, booking akan kedaluwarsa
-          dan tidak dapat dilanjutkan.
+          {t("ExpiredWarning.warning")}
         </p>
       </div>
 
-      {/* Continue Payment */}
+      {/* Actions */}
       <div className="space-y-3">
         <Button
           className="w-full"
@@ -102,12 +104,11 @@ const PaymentPending = (props: Props) => {
           disabled={loading || new Date(data?.booking?.expiredAt as Date).getTime() <= new Date().getTime()}
         >
           <CreditCard className="mr-2 h-4 w-4" />
-          {loading ? "Membuka Pembayaran..." : "Lanjutkan Pembayaran"}
+          {loading ? <Spinner /> : t("Action.continueButton")}
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          Popup pembayaran sebelumnya tertutup?
-          Klik tombol di atas untuk membukanya kembali.
+          {t("Action.description")}
         </p>
       </div>
 

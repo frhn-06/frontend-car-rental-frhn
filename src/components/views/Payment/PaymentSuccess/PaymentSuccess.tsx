@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation"
 import { IPayment } from "@/types/payment"
 import { convertIDR, convertToLocaleDateFull } from "@/utils/convert"
 import { ArrowLeft, CalendarDays, CarFront, CheckCircle2, Clock3, CreditCard, ReceiptText } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 type Props = {
   locale: "id" | "en"
@@ -21,6 +22,8 @@ const PaymentSuccess = (props: Props) => {
     REMAINING_PAYMENT: "Pelunasan",
   };
 
+  const t = useTranslations("PaymentPage.Success")
+
   return (
     <div className="space-y-6">
       {/* Success Header */}
@@ -31,11 +34,10 @@ const PaymentSuccess = (props: Props) => {
 
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-            Pembayaran Berhasil!
+            {t("HeaderAndAmount.title")}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Pembayaran kamu telah berhasil diproses.
-            Terima kasih telah mempercayakan perjalananmu kepada kami.
+            {t("HeaderAndAmount.description")}
           </p>
         </div>
       </div>
@@ -43,7 +45,7 @@ const PaymentSuccess = (props: Props) => {
       {/* Payment Amount */}
       <div className="rounded-xl border bg-card p-6 text-center shadow-sm">
         <p className="text-sm text-muted-foreground">
-          Total pembayaran
+          {t("HeaderAndAmount.amountTitle")}
         </p>
 
         <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-600">
@@ -61,13 +63,15 @@ const PaymentSuccess = (props: Props) => {
       <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
         <div className="flex items-center gap-2 border-b p-5">
           <ReceiptText size={20} />
-          <h2 className="font-semibold">Informasi Booking</h2>
+          <h2 className="font-semibold">
+            {t("BookingInformation.title")}
+          </h2>
         </div>
 
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              Kode Booking
+              {t("BookingInformation.list.bookingCodeItem")}
             </span>
             <span className="text-sm font-semibold">
               {data.booking.bookingCode}
@@ -76,7 +80,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              Status Booking
+              {t("BookingInformation.list.bookingStatusItem")}
             </span>
             <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
               {data.booking.status}
@@ -87,14 +91,14 @@ const PaymentSuccess = (props: Props) => {
             <div className="mb-3 flex items-center gap-2">
               <CalendarDays size={18} className="text-muted-foreground" />
               <span className="text-sm font-semibold">
-                Periode Rental
+                {t("BookingInformation.list.bookingPeriodeItem.title")}
               </span>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg bg-muted/60 p-3">
                 <p className="mb-1 text-xs text-muted-foreground">
-                  Mulai Rental
+                  {t("BookingInformation.list.bookingPeriodeItem.start")}
                 </p>
                 <p className="text-sm font-medium">
                   {convertToLocaleDateFull(new Date(data.booking.startAt))}
@@ -103,7 +107,7 @@ const PaymentSuccess = (props: Props) => {
 
               <div className="rounded-lg bg-muted/60 p-3">
                 <p className="mb-1 text-xs text-muted-foreground">
-                  Selesai Rental
+                  {t("BookingInformation.list.bookingPeriodeItem.end")}
                 </p>
                 <p className="text-sm font-medium">
                   {convertToLocaleDateFull(new Date(data.booking.endAt))}
@@ -118,13 +122,15 @@ const PaymentSuccess = (props: Props) => {
       <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
         <div className="flex items-center gap-2 border-b p-5">
           <CreditCard size={20} />
-          <h2 className="font-semibold">Rincian Pembayaran</h2>
+          <h2 className="font-semibold">
+            {t("PaymentDetail.title")}
+          </h2>
         </div>
 
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              ID Transaksi
+              {t("PaymentDetail.title.list.idTransactionItem")}
             </span>
             <span className="max-w-[60%] break-all text-right text-xs font-medium">
               {data.orderId}
@@ -133,7 +139,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              Jenis Pembayaran
+              {t("PaymentDetail.title.list.paymentTypeItem")}
             </span>
             <span className="text-right text-sm font-medium">
               {paymentTypeLabel[data.type] ?? data.type}
@@ -143,7 +149,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              Metode Pembayaran
+              {t("PaymentDetail.title.list.paymentMethodItem")}
             </span>
             <span className="text-sm font-medium">
               {data.method}
@@ -152,7 +158,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              Waktu Pembayaran
+               {t("PaymentDetail.title.list.paymentDateItem")}
             </span>
             <span className="text-right text-sm font-medium">
               {data.paidAt
@@ -164,7 +170,7 @@ const PaymentSuccess = (props: Props) => {
           <div className="border-t pt-4">
             <div className="flex items-center justify-between gap-4">
               <span className="font-semibold">
-                Total Dibayar
+                {t("PaymentDetail.title.list.totalItem")}
               </span>
               <span className="text-lg font-bold">
                 {convertIDR(Number(data.amount))}
@@ -176,7 +182,7 @@ const PaymentSuccess = (props: Props) => {
 
       {/* Notice */}
       <AlertC 
-        text="Simpan informasi booking ini sebagai bukti pembayaran. Silakan datang ke lokasi rental sesuai jadwal pengambilan kendaraan."
+        text={t("Alert.text")}
         icon={(
           <Clock3 size={18} className="shrink-0" />
         )}
@@ -191,7 +197,7 @@ const PaymentSuccess = (props: Props) => {
           className="flex flex-1 items-center justify-center gap-2 rounded-lg border bg-background px-5 py-3 text-sm font-semibold transition hover:bg-muted"
         >
           <ArrowLeft size={17} />
-          Kembali ke Beranda
+          {t("Action.backButton")}
         </Link>
 
         <Link
@@ -199,7 +205,7 @@ const PaymentSuccess = (props: Props) => {
           className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
         >
           <CarFront size={18} />
-          Lihat Booking Saya
+          {t("Action.backshowMyBookingButtonButton")}
         </Link>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation"
 import { IPayment } from "@/types/payment"
 import { convertIDR } from "@/utils/convert"
 import { AlertCircle, ClipboardList, RefreshCw } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 type Props = {
   locale: "id" | "en"
@@ -15,28 +16,29 @@ const PaymentFailed = (props: Props) => {
     data
   } = props;
 
+  const t = useTranslations("PaymentPage.Failed")
+
   return(
     <div className="space-y-6">
-      {/* Status */}
+      {/* Header */}
       <div className="space-y-3 text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
           <AlertCircle className="h-8 w-8 text-red-600" />
         </div>
 
         <h1 className="text-2xl font-bold">
-          Pembayaran Belum Berhasil
+          {t("Header.title")}
         </h1>
 
         <p className="text-sm text-muted-foreground">
-          Terjadi kendala saat memproses pembayaran kamu.
-          Silakan periksa status transaksi sebelum mencoba kembali.
+          {t("Header.description")}
         </p>
       </div>
 
       {/* Payment Information */}
       <div className="rounded-xl border p-5 text-center space-y-2">
         <p className="text-sm text-muted-foreground">
-          Total Pembayaran
+          {t("PaymentInformation.totalItem")}
         </p>
 
         <h2 className="text-3xl font-bold">
@@ -54,10 +56,7 @@ const PaymentFailed = (props: Props) => {
           <AlertCircle className="h-5 w-5 shrink-0" />
 
           <p className="text-sm">
-            Jangan melakukan pembayaran ulang sebelum
-            memastikan transaksi sebelumnya belum berhasil.
-            Status pembayaran dapat diperiksa melalui
-            halaman Booking Saya.
+            {t("Warning.description")}
           </p>
         </div>
       </div>
@@ -67,14 +66,14 @@ const PaymentFailed = (props: Props) => {
         <Link href="/customer/booking">
           <Button className="w-full">
             <RefreshCw className="mr-2 h-4 w-4" />
-            Periksa Status Booking
+            {t("Action.backButton")}
           </Button>
         </Link>
 
         <Link href="/">
           <Button className="w-full">
             <ClipboardList className="mr-2 h-4 w-4" />
-            Kembali ke Beranda
+            {t("Action.statusCheckingButton")}
           </Button>
         </Link>
       </div>
