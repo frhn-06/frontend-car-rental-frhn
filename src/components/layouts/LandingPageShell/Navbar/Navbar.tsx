@@ -6,17 +6,20 @@ import { cls } from "@/utils/cls";
 import { useEffect, useState } from "react";
 import { listNavbar } from "./listNavbar";
 import LanguageToggleC from "@/components/customUi/LanguageToggleC";
-import { useSession } from "next-auth/react";
+import { IUser } from "@/types/user";
+import { Bell } from "lucide-react";
 
 type Props = {
-  locale: "id" | "en"
+  locale: "id" | "en";
+  user: IUser | null
 }
 const Navbar = (props: Props) => {
   const {
-    locale
+    locale,
+    user
   } = props;
 
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
 
   const [openNavbar, setOpenNavbar] = useState(false)
 
@@ -38,9 +41,6 @@ const Navbar = (props: Props) => {
   },[])
 
   
-  if(status === "loading") {
-    return null
-  }
 
   return (
     <div className="relative">
@@ -77,14 +77,25 @@ const Navbar = (props: Props) => {
             <LanguageToggleC 
               locale={locale}
               type="static"
+              className="hidden md:flex"
             />
-            {session ? (
-              <Link 
-                href={`/dashboard`}
-                className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
-              >
-                Dashboard
-              </Link>
+            {user !== null ? (
+              <>
+                <Link 
+                  href={`/dashboard`}
+                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
+                >
+                  Dashboard
+                </Link>
+              
+                <Link
+                  href={`/notification`}
+                  className="text-primary"
+                >
+                  <Bell />
+                </Link>
+
+              </>
             ):(
               <div className="hidden md:flex gap-1 items-center">
                 <Link
@@ -144,8 +155,9 @@ const Navbar = (props: Props) => {
               <LanguageToggleC 
                 locale={locale}
                 type="scroll"
+                className="hidden md:flex"
               />
-              {session ? (
+              {user !== null ? (
                <Link 
                   href={`/dashboard`}
                   className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
@@ -205,7 +217,7 @@ const Navbar = (props: Props) => {
         
         </div>
 
-        {session ? (
+        {user !== null ? (
           <Link 
             href={`/dashboard`}
             className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"

@@ -5,11 +5,13 @@ import { cls } from "@/utils/cls";
 interface TypeProps {
   locale: "id" | "en";
   type: "scroll" | "static"
+  className?: string;
 }
 const LanguageToggleC = (props: TypeProps) => {
   const {
     locale,
-    type
+    type,
+    className
   } = props
 
   const pathname = usePathname()
@@ -18,7 +20,7 @@ const LanguageToggleC = (props: TypeProps) => {
 
   return (
     <Link 
-      className="flex gap-2 items-center cursor-pointer hover:bg-foreground/10 active:bg-gray-500 p-2 rounded-2xl"
+      className={cls("flex gap-2 items-center cursor-pointer hover:bg-foreground/10 active:bg-gray-500 p-2 rounded-2xl", className)}
       href={pathname}
       locale={nextLocale}
     >

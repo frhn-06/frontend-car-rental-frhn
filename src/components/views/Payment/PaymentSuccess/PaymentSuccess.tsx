@@ -130,7 +130,7 @@ const PaymentSuccess = (props: Props) => {
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              {t("PaymentDetail.title.list.idTransactionItem")}
+              {t("PaymentDetail.list.idTransactionItem")}
             </span>
             <span className="max-w-[60%] break-all text-right text-xs font-medium">
               {data.orderId}
@@ -139,7 +139,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              {t("PaymentDetail.title.list.paymentTypeItem")}
+              {t("PaymentDetail.list.paymentTypeItem")}
             </span>
             <span className="text-right text-sm font-medium">
               {paymentTypeLabel[data.type] ?? data.type}
@@ -149,7 +149,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              {t("PaymentDetail.title.list.paymentMethodItem")}
+              {t("PaymentDetail.list.paymentMethodItem")}
             </span>
             <span className="text-sm font-medium">
               {data.method}
@@ -158,7 +158,7 @@ const PaymentSuccess = (props: Props) => {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-               {t("PaymentDetail.title.list.paymentDateItem")}
+               {t("PaymentDetail.list.paymentDateItem")}
             </span>
             <span className="text-right text-sm font-medium">
               {data.paidAt
@@ -170,7 +170,7 @@ const PaymentSuccess = (props: Props) => {
           <div className="border-t pt-4">
             <div className="flex items-center justify-between gap-4">
               <span className="font-semibold">
-                {t("PaymentDetail.title.list.totalItem")}
+                {t("PaymentDetail.list.totalItem")}
               </span>
               <span className="text-lg font-bold">
                 {convertIDR(Number(data.amount))}
@@ -205,7 +205,7 @@ const PaymentSuccess = (props: Props) => {
           className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
         >
           <CarFront size={18} />
-          {t("Action.backshowMyBookingButtonButton")}
+          {t("Action.backshowMyBookingButton")}
         </Link>
       </div>
     </div>

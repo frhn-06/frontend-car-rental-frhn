@@ -1,6 +1,6 @@
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import DashboardShell from "@/components/layouts/DashboardShell";
 import { redirect } from "@/i18n/navigation";
+import { authOptions } from "@/libs/authOptions";
 import { getServerSession } from "next-auth";
 import { getLocale } from "next-intl/server";
 
