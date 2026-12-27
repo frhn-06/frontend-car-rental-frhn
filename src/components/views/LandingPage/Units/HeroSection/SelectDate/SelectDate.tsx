@@ -102,7 +102,7 @@ const SelectDate = (props: Props) => {
 
   return (
 
-    <div className="w-full max-w-4xl bg-primary p-4 rounded-xl">
+    <div className="w-full max-w-4xl bg-primary p-4 rounded-4xl">
       <div className="flex flex-col lg:flex-row gap-2">
         <div className="shrink-0 flex flex-col lg:flex-row gap-1 rounded-2xl overflow-hidden">
           <div className="grid grid-cols-2 gap-1">

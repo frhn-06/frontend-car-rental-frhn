@@ -40,7 +40,7 @@ const HeroSection = (props: Props) => {
         <div className="absolute inset-0 backdrop-brightness-75" />
 
         <div className="relative h-full w-full p-4 flex flex-col items-center justify-center gap-6">
-          <h1 className="text-4xl md:text-6xl text-white font-bold">
+          <h1 className="text-4xl md:text-6xl text-white font-bold max-w-6xl text-center">
             {t("title")}
           </h1>
           
