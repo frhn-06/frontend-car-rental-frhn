@@ -89,7 +89,7 @@ const DiscountUnit = (props: Props) => {
 
           <p>
             {t("dialogUpdate.descriptions.1", {
-              price: `Rp. ${convertIDR(
+              price: `${convertIDR(
                 convertDiscount(Number(data?.dailyRate), Number(valueDiscount))
               )}`
             })}
@@ -142,7 +142,7 @@ const DiscountUnit = (props: Props) => {
           </p>
           <p>
             {t("dialogClear.descriptions.1", {
-              price: `Rp. ${convertIDR(Number(data?.dailyRate))}`
+              price: `${convertIDR(Number(data?.dailyRate))}`
             })}
           </p>
           {isErrorClearDiscount && (

@@ -222,10 +222,10 @@ const InfoCard = (props: Props) => {
                 {data?.discount > 0 && (
                   <div className="flex gap-2 mt-1">
                     <span className="text-foreground line-through">
-                      Rp. {convertIDR(Number(data?.dailyRate))}  
+                      {convertIDR(Number(data?.dailyRate))}  
                     </span> 
                     <span className="text-foreground font-bold">
-                      Rp. {convertIDR(convertDiscount(Number(data?.dailyRate), data?.discount))}
+                      {convertIDR(convertDiscount(Number(data?.dailyRate), data?.discount))}
                     </span>
                   </div>
                 )}

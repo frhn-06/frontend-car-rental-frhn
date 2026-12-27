@@ -33,7 +33,7 @@ const DiscountUnitsSection = (props: Props) => {
             {data.map((unit, i) => (
               <Link 
                 key={i}
-                href={""} 
+                href={`/unit/${unit.slug}`} 
                 className="min-h-48 rounded-2xl shadow-[0_0_4px_2px_rgba(0,0,0,0.1)] cursor-pointer"
               >
                 <div className="flex flex-col">
@@ -52,7 +52,7 @@ const DiscountUnitsSection = (props: Props) => {
                     <div className="flex justify-between items-end">                    
                       <div className="flex gap-1 items-end">
                         <h4 className="text-lg md:text-2xl font-bold text-foreground">
-                          Rp. {convertIDR(Number(unit.dailyRate) * (100 - unit.discount) / 100)}
+                          {convertIDR(Number(unit.dailyRate) * (100 - unit.discount) / 100)}
                         </h4>
 
                         <p className="text-sm text-muted-foreground">

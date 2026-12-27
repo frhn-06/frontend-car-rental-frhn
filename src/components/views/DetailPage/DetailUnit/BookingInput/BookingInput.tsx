@@ -54,11 +54,11 @@ const BookingInput = (props: Props) => {
             <div>
               <div className="flex items-end gap-2 flex-wrap">
                 <h1 className="text-2xl md:text-3xl text-foreground font-bold">
-                  Rp. {convertIDR(convertDiscount(Number(data.dailyRate), data.discount))}
+                  {convertIDR(convertDiscount(Number(data.dailyRate), data.discount))}
                 </h1>
                 {data.discount > 0 && (
                   <h3 className="md:text-lg text-foreground font-medium line-through">
-                    Rp. {convertIDR(convertDiscount(Number(data.dailyRate), data.discount))}
+                    {convertIDR(convertDiscount(Number(data.dailyRate), data.discount))}
                   </h3>
                 )}
               </div>

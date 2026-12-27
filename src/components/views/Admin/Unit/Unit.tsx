@@ -63,7 +63,7 @@ const Unit = (props: Props) => {
         case "dailyRate":
           return (
             <span>
-              Rp. {Number(data.dailyRate).toLocaleString("id-ID")}
+              {Number(data.dailyRate).toLocaleString("id-ID")}
             </span>
           );
 

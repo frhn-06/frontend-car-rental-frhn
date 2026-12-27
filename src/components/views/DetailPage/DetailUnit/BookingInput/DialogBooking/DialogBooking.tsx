@@ -90,7 +90,7 @@ const DialogBooking = (props: Props) => {
             </p>
             <ul>
               <li className="list-disc list-inside text-foreground text-sm md:text-base">
-                {t("priceInfo.normalPrice")}: Rp. {convertIDR(Number(unit.dailyRate))}
+                {t("priceInfo.normalPrice")}: {convertIDR(Number(unit.dailyRate))}
               </li>
               <li className="list-disc list-inside text-foreground text-sm md:text-base">
                 {t("priceInfo.discountPrice")}: {unit.discount > 0 ? `${unit.discount}%` : "-"}
@@ -99,7 +99,7 @@ const DialogBooking = (props: Props) => {
                 {t("priceInfo.period")}: {startAllShort} - {endAllShort}  
               </li>
               <li className="list-disc list-inside text-foreground text-sm md:text-base">
-                <b>{t("priceInfo.total")}: Rp. {convertIDR(totalDaily)}</b>  
+                <b>{t("priceInfo.total")}: {convertIDR(totalDaily)}</b>  
               </li>
             </ul>
           </div>
@@ -135,7 +135,7 @@ const DialogBooking = (props: Props) => {
 
               {showInfoDp && (
                 <p className="mt-3 text-foreground text-sxs md:text-sm font-medium">
-                  DP {dataSetting?.dpPercentage}% (Rp. {convertIDR(countTotalDailyRatePerPEriodeDp(totalDaily, dataSetting?.dpPercentage))})
+                  DP {dataSetting?.dpPercentage}% ({convertIDR(countTotalDailyRatePerPEriodeDp(totalDaily, dataSetting?.dpPercentage))})
                 </p>
               )}
             </div>

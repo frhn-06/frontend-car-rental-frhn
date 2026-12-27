@@ -255,7 +255,7 @@ const UnitsSection = (props: Props) => {
                   
                   <div className="flex gap-2">
                     <h4 className="my-1 text-2xl md:text-3xl font-bold text-foreground">
-                      Rp. {convertIDR(Number(unit.dailyRate) * (100 - unit.discount) / 100)}
+                      {convertIDR(Number(unit.dailyRate) * (100 - unit.discount) / 100)}
                     </h4>
 
                     {unit.discount > 0 && (
