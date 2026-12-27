@@ -20,7 +20,7 @@ const Booking = () => {
   const t = useTranslations("Customer.BookingPage")
 
   return (
-    <div className="p-4 space-y-8">
+    <div className="space-y-8">
       <h1 className="text-2xl md:text-3xl font-bold">
         {t("title")}
       </h1>

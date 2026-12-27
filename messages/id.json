@@ -546,9 +546,58 @@
           "history": "Riwayat pesanan"
         }
       }
+    },
+    
+
+
+    "DetailBookingPage": {
+      "title": "Detail Booking",
+      "confirmedInfo": "Booking berhasil dikonfirmasi. Simpan halaman ini dan tunjukkan QR Code kepada staf rental saat pengambilan kendaraan.",
+      "ongoingInfo": "Kendaraan sedang dalam masa penyewaan. Gunakan QR Code yang sama saat proses pengembalian kendaraan.",
+      "paymentButton": "Bayar Sekarang",
+      "QRCode": {
+        "title": "Tiket Digital Booking",
+        "description": "Tunjukkan QR Code ini kepada staf rental saat pengambilan atau pengembalian kendaraan.",
+        "description2": "QR Code siap digunakan",
+        "Error": {
+          "message": "QR Code gagal dibuat",
+          "instruction": "Terjadi kesalahan saat membuat QR Code. Silakan coba muat ulang halaman."
+        }
+      },
+      "PendingNotice": {
+        "title": "Menunggu Pembayaran",
+        "description": "Selesaikan pembayaran terlebih dahulu. QR Code tiket booking akan tersedia setelah pembayaran berhasil dikonfirmasi.",
+        "expiredInfo": "Batas pembayaran: {expiredAt} WIB"
+      },
+      "UnitInfo": {
+        "title": "Informasi Kendaraan"
+      },
+      "BookingPeriod": {
+        "title": "Periode Penyewaan",
+        "start": "Waktu Pengambilan",
+        "end": "Waktu Pengembalian",
+        "info": "Pengambilan dan pengembalian kendaraan dilakukan di kantor rental."
+      },
+      "PriceInfo": {
+        "title": "Rincian Harga",
+        "list": {
+          "dailyRate": "Harga Normal per Hari",
+          "discount": "Diskon",
+          "totalPrice": "Total Biaya Booking",
+          "paymentHistory": "Riwayat Pembayaran"
+        }
+      },
+      "DialogCancelBooking": {
+        "trigger": "Batalkan Booking",
+        "title": "Batalkan Booking?",
+        "description": "Apakah kamu yakin ingin membatalkan booking ini? Booking yang sudah dibatalkan tidak dapat dipulihkan.",
+        "cancelButton": "Ya, Batalkan Booking"
+      }
     }
   },
 
+
+  
 
   "PaymentPage": {
     "Success": {

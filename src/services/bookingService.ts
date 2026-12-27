@@ -14,5 +14,7 @@ const BookingService = {
     myBookings: () => API.get(`${endpoint.BOOKING}/my-booking`), 
 
     cancel: (id: number) => API.patch(`${endpoint.BOOKING}/cancel/${id}`), 
+
+    findByBookingCode: (code: string) => API.get(`${endpoint.BOOKING}/find-by-booking-code/${code}`), 
 }
 export default BookingService

@@ -44,6 +44,13 @@ export type IBookingResponse = {
     };
 }
 
+export type BookingStatus = 
+    "PENDING_PAYMENT" | 
+    "CANCELLED" | 
+    "CONFIRMED" | 
+    "COMPLETED" | 
+    "ONGOING" | 
+    "EXPIRED"
 
 
 export type IBooking = {

@@ -1,4 +1,5 @@
 import HeaderDashboard from "@/components/layouts/DashboardShell/HeaderDashboard";
+import MainDashboard from "@/components/layouts/DashboardShell/MainDashboard";
 import Booking from "@/components/views/Customer/Booking";
 import type { Metadata } from "next";
 
@@ -10,11 +11,13 @@ const PageCustomerBooking = async () => {
   
 
   return (
-    <div className="bg-white h-svh flex flex-col">
+    <div className="h-svh flex flex-col">
       <HeaderDashboard />
 
       <div className="flex-1 overflow-y-auto">
-        <Booking /> 
+        <MainDashboard>
+          <Booking /> 
+        </MainDashboard>
       </div>
     </div>
   )

@@ -544,6 +544,53 @@
           "history": "Booking history"
         }
       }
+    },
+
+
+
+    "DetailBookingPage": {
+      "title": "Booking Details",
+      "confirmedInfo": "Your booking has been confirmed. Save this page and show the QR Code to the rental staff when picking up the vehicle.",
+      "ongoingInfo": "Your rental is currently in progress. Use the same QR Code when returning the vehicle.",
+      "paymentButton": "Pay Now",
+      "QRCode": {
+        "title": "Digital Booking Ticket",
+        "description": "Show this QR Code to the rental staff when picking up or returning the vehicle.",
+        "description2": "QR Code is ready to use",
+        "Error": {
+          "message": "Failed to generate QR Code",
+          "instruction": "An error occurred while generating the QR Code. Please try refreshing the page."
+        }
+      },
+      "PendingNotice": {
+        "title": "Awaiting Payment",
+        "description": "Please complete your payment first. Your booking ticket QR Code will be available once the payment has been successfully confirmed.",
+        "expiredInfo": "Payment deadline: {expiredAt} WIB"
+      },
+      "UnitInfo": {
+        "title": "Vehicle Information"
+      },
+      "BookingPeriod": {
+        "title": "Rental Period",
+        "start": "Pickup Time",
+        "end": "Return Time",
+        "info": "Vehicle pickup and return must take place at the rental office."
+      },
+      "PriceInfo": {
+        "title": "Price Breakdown",
+        "list": {
+          "dailyRate": "Regular Daily Rate",
+          "discount": "Discount",
+          "totalPrice": "Total Booking Cost",
+          "paymentHistory": "Payment History"
+        }
+      },
+      "DialogCancelBooking": {
+        "trigger": "Cancel Booking",
+        "title": "Cancel This Booking?",
+        "description": "Are you sure you want to cancel this booking? Once cancelled, it cannot be restored.",
+        "cancelButton": "Yes, Cancel Booking"
+      }
     }
   },
 

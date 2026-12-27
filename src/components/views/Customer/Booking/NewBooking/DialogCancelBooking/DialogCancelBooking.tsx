@@ -12,6 +12,7 @@ import { IBooking } from "@/types/booking"
 import { useEffect, useState } from "react";
 import useDialogCancelBooking from "./useDialogCancelBooking";
 import { Spinner } from "@/components/ui/spinner";
+import AlertC from "@/components/customUi/AlertC";
 
 type Props = {
   data: IBooking
@@ -65,9 +66,11 @@ const DialogCancelBooking = (props: Props) => {
         
         <div className="flex flex-col gap-2">
           {isError && (
-            <p className="text-sm text-red-500">
-              {error?.message}
-            </p>
+            <AlertC 
+              text={String(error?.message)}
+              type="error"
+              size="small"
+            />
           )}
 
           <p className="text-foreground">
