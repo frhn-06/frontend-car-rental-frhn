@@ -1,4 +1,4 @@
-import { Car, LayoutDashboard, Users2 } from "lucide-react";
+import { Car, ClipboardList, LayoutDashboard, Users2 } from "lucide-react";
 
 const sidebarItems = {
     admin: (locale: "id" | "en"): ISidebarItem[] => [
@@ -59,8 +59,17 @@ const sidebarItems = {
         },
     ],
 
-    
-    
+
+    customer: (locale: "id" | "en"): ISidebarItem[] => [
+        {
+            href: "/customer/booking",
+            text: locale === "id" ? "Pesanan" : "Booking",
+            icon: <ClipboardList />,
+            type: "item",
+        },
+      
+    ],
+ 
 }
 
 

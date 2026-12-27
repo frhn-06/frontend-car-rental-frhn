@@ -506,9 +506,6 @@
 
 
 
-
-
-
     "NonActiveStaffPage": {
       "title": "Karyawan Nonaktif",
       "description": "Kelola daftar karyawan yang sudah dinonaktifkan.",
@@ -538,6 +535,19 @@
     }
   },
 
+
+  
+  "Customer": {
+    "BookingPage": {
+      "title": "Pesanan Saya",
+      "Tabs": {
+        "trigger": {
+          "new": "Pesanan baru",
+          "history": "Riwayat pesanan"
+        }
+      }
+    }
+  },
 
 
   "PaymentPage": {

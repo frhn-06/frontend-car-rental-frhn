@@ -1,0 +1,93 @@
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
+} from "@/components/ui/dialog";
+import { IBooking } from "@/types/booking"
+import { useEffect, useState } from "react";
+import useDialogCancelBooking from "./useDialogCancelBooking";
+import { Spinner } from "@/components/ui/spinner";
+
+type Props = {
+  data: IBooking
+  refetch: () => void
+}
+const DialogCancelBooking = (props: Props) => {
+  const {
+    data,
+    refetch
+  } = props;
+
+  const [open, setOpen] = useState(false)
+
+  const {
+    isPending,
+    isError,
+    isSuccess,
+    error,
+
+    onCancel
+  } = useDialogCancelBooking(data.id, () => setOpen(false))
+
+  useEffect(() => {
+    if(isSuccess) {
+      refetch();
+    }
+  },[isSuccess])
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger 
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-destructive hover:text-destructive"
+          >
+            Batalkan
+          </Button>
+        } 
+      />
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>
+            Cancel Booking
+          </DialogTitle>
+          <DialogDescription>
+            {data?.unit?.name}
+          </DialogDescription>
+        </DialogHeader>
+        
+        <div className="flex flex-col gap-2">
+          {isError && (
+            <p className="text-sm text-red-500">
+              {error?.message}
+            </p>
+          )}
+
+          <p className="text-foreground">
+            cancel booking ini
+          </p>
+        </div>
+
+        <DialogFooter>
+          <Button 
+            type="submit"
+            className="bg-red-500 hover:bg-red-400"
+            disabled={isPending}
+            onClick={onCancel}
+          >
+            {isPending ? <Spinner /> : "Yes, Cancel"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default DialogCancelBooking

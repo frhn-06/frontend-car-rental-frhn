@@ -71,7 +71,7 @@ const useDialogBooking = (func: () => void) => {
             }
 
             window.snap.pay(snapToken, {
-                 onSuccess: (result) => {
+                onSuccess: (result) => {
                     console.log("Payment success:", result);
                     router.push(result.finish_redirect_url ?? "/booking/finish");
                 },

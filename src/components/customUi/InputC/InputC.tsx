@@ -73,7 +73,7 @@ const InputC = (props: Props) => {
           ref={ref}
         />
         {isInvalid && errorMessage && (
-          <p className="text-red-500 mx-2">
+          <p className="text-sm text-red-500 mx-2">
             {errorMessage}
           </p>
         )}

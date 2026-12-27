@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { listNavbar } from "./listNavbar";
 import LanguageToggleC from "@/components/customUi/LanguageToggleC";
 import { IUser } from "@/types/user";
-import { Bell } from "lucide-react";
+import { ClipboardList } from "lucide-react";
 
 type Props = {
   locale: "id" | "en";
@@ -40,7 +40,7 @@ const Navbar = (props: Props) => {
     }
   },[])
 
-  
+  const roleLink = user?.role.toLowerCase()
 
   return (
     <div className="relative">
@@ -89,10 +89,10 @@ const Navbar = (props: Props) => {
                 </Link>
               
                 <Link
-                  href={`/notification`}
+                  href={`/${roleLink}/booking`}
                   className="text-primary"
                 >
-                  <Bell />
+                  <ClipboardList />
                 </Link>
 
               </>
@@ -158,12 +158,22 @@ const Navbar = (props: Props) => {
                 className="hidden md:flex"
               />
               {user !== null ? (
-               <Link 
-                  href={`/dashboard`}
-                  className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
-                >
-                  Dashboard
-                </Link>
+                <>
+                  <Link 
+                    href={`/dashboard`}
+                    className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
+                  >
+                    Dashboard
+                  </Link>
+                
+                  <Link
+                    href={`/${roleLink}/booking`}
+                    className="text-primary"
+                  >
+                    <ClipboardList />
+                  </Link>
+
+                </>
               ):(
                 <div className="hidden md:flex gap-1 items-center">
                   <Link
@@ -218,12 +228,21 @@ const Navbar = (props: Props) => {
         </div>
 
         {user !== null ? (
-          <Link 
-            href={`/dashboard`}
-            className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
-          >
-            Dashboard
-          </Link>
+          <>
+            <Link 
+              href={`/dashboard`}
+              className="text-xs md:text-sm px-3 py-1 rounded-lg bg-primary text-primary-foreground"
+            >
+              Dashboard
+            </Link>
+                  
+            <Link
+              href={`/${roleLink}/booking`}
+              className="text-primary"
+            >
+              <ClipboardList />
+            </Link>
+          </>
         ):(
           <div className="flex flex-col gap-1">
             <Link

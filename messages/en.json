@@ -502,9 +502,6 @@
 
 
 
-
-
-
     
     "NonActiveStaffPage": {
       "title": "Inactive Staff",
@@ -537,6 +534,18 @@
 
 
 
+
+  "Customer": {
+    "BookingPage": {
+      "title": "My Bookings",
+      "Tabs": {
+        "trigger": {
+          "new": "New booking",
+          "history": "Booking history"
+        }
+      }
+    }
+  },
 
 
 

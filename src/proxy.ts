@@ -60,8 +60,12 @@ export default async function proxy(request: NextRequest) {
     pathnameWithoutLocale === "/customer" ||
     pathnameWithoutLocale.startsWith("/customer/");
 
+  const isPaymentRoute =
+    pathnameWithoutLocale === "/payment" ||
+    pathnameWithoutLocale.startsWith("/payment/");
+
   const isProtectedRoute =
-    isAdminRoute || isStaffRoute || isCustomerRoute;
+    isAdminRoute || isStaffRoute || isCustomerRoute || isPaymentRoute; 
 
   // 4. Ambil JWT NextAuth
   const token = await getToken({
@@ -99,7 +103,8 @@ export default async function proxy(request: NextRequest) {
     const allowed =
       (isAdminRoute && role === "ADMIN") ||
       (isStaffRoute && role === "STAFF") ||
-      (isCustomerRoute && role === "CUSTOMER");
+      (isCustomerRoute && role === "CUSTOMER") ||
+      isPaymentRoute;
 
     if (!allowed) {
       const destination = role

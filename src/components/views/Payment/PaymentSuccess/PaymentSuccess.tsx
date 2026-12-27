@@ -205,7 +205,7 @@ const PaymentSuccess = (props: Props) => {
           className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
         >
           <CarFront size={18} />
-          {t("Action.backshowMyBookingButton")}
+          {t("Action.showMyBookingButton")}
         </Link>
       </div>
     </div>

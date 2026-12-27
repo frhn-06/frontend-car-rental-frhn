@@ -20,7 +20,7 @@ const DashboardShell = (props : Props) => {
 	const sidebarItem =
     	user?.role === "ADMIN" ? sidebarItems.admin(locale) :
 		user?.role === "STAFF" ? sidebarItems.staff(locale) :
-		sidebarItems.staff(locale)
+		sidebarItems.customer(locale)
 
 		console.log("Current user role:", user?.role);
 
