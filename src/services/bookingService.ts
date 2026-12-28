@@ -15,6 +15,12 @@ const BookingService = {
 
     cancel: (id: number) => API.patch(`${endpoint.BOOKING}/cancel/${id}`), 
 
-    findByBookingCode: (code: string) => API.get(`${endpoint.BOOKING}/find-by-booking-code/${code}`), 
+    findByBookingCode: (code: string) => API.get(`${endpoint.BOOKING}/find-by-booking-code/${code}`),
+
+    staffFindAll: (params?: string) => API.get(`${endpoint.BOOKING}/staff-find-all${params && `?${params}`}`),
+
+    onGoing: (id: number) => API.get(`${endpoint.BOOKING}/on-going/${id}`),
+
+    completed: (id: number) => API.get(`${endpoint.BOOKING}/completed/${id}`)
 }
 export default BookingService

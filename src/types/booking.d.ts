@@ -1,5 +1,6 @@
 import { IPayment } from "./payment";
 import { IUnit } from "./unit";
+import { IUser } from "./user";
 
 export type IBookingPayload = {
     paymentType: string;
@@ -71,7 +72,7 @@ export type IBooking = {
     expiredAt: Date | null
 
     unit?: IUnit
-    
+    customer?: IUser
     payments?: IPayment[]
 
     createdAt: Date
