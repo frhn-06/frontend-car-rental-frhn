@@ -78,3 +78,13 @@ export type IBooking = {
     createdAt: Date
     updatedAt: Date 
 }
+
+
+
+
+
+export type IBookingHandoverPayload = {
+    driverName: string
+    driverNik: string | number;     
+    driverSimNumber?: string | number | undefined
+}

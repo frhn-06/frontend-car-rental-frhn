@@ -21,6 +21,7 @@ import AlertC from "@/components/customUi/AlertC";
 import { IPayment } from "@/types/payment";
 import CustomerInfo from "./CustomerInfo";
 import { Skeleton } from "@/components/ui/skeleton";
+import DialogCreateHandover from "./DialogCreateHandover";
 
 type Props = {
   locale: "id" | "en"
@@ -221,7 +222,14 @@ const DetailBooking = (props: Props) => {
               )}
             </>
           )}
-        
+
+          {data?.status === "CONFIRMED" && (
+            <DialogCreateHandover 
+              refetch={refetch}
+              booking={data}
+              locale={locale}
+            />
+          )}
         </div>
       </div>
     )

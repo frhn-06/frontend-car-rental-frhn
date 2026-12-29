@@ -1,12 +1,13 @@
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ILogin, IRegister } from "@/types/auth";
+import { IBookingHandoverPayload } from "@/types/booking";
 import { IUnit } from "@/types/unit";
 import { cls } from "@/utils/cls";
 import { ControllerRenderProps } from "react-hook-form";
 
 type Props = Omit<
-  ControllerRenderProps<IRegister | ILogin | IUnit>,
+  ControllerRenderProps<IRegister | ILogin | IUnit | IBookingHandoverPayload>,
   "value"
 > & {
   label?: string;

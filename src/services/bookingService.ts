@@ -1,6 +1,6 @@
 import API from "@/libs/axios";
 import endpoint from "./endpoint";
-import { IBookingPayload, IReadyPayloadAvailableChecking } from "@/types/booking";
+import { IBookingHandoverPayload, IBookingPayload, IReadyPayloadAvailableChecking } from "@/types/booking";
 
 const BookingService = {
     create: (payload: IBookingPayload) => API.post(`${endpoint.BOOKING}`, payload),
@@ -21,6 +21,8 @@ const BookingService = {
 
     onGoing: (id: number) => API.get(`${endpoint.BOOKING}/on-going/${id}`),
 
-    completed: (id: number) => API.get(`${endpoint.BOOKING}/completed/${id}`)
+    completed: (id: number) => API.get(`${endpoint.BOOKING}/completed/${id}`),
+
+    createHandover: (bookingCode: string, payload: IBookingHandoverPayload) => API.post(`${endpoint.BOOKING}/handover/${bookingCode}`, payload)
 }
 export default BookingService
