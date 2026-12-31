@@ -134,7 +134,7 @@ const Booking = (props: Props) => {
         />
 
 
-        {dataStaffFindAllBooking?.data?.length > 1 ? (
+        {dataStaffFindAllBooking?.data?.length > 0 ? (
           <CardBooking 
             bookings={dataStaffFindAllBooking?.data || []}
             locale={locale}
